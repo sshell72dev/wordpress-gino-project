@@ -25,6 +25,7 @@ require_once get_template_directory() . '/template-nedv/forms/forms.php';
             </div>
             <div class="form-container">
                 <form action="" class="forms needs-validation" data-form-type="consultation">
+                    <input type="hidden" name="nedv_form_nonce" value="<?php echo wp_create_nonce('nedv_form_nonce'); ?>">
                     <div class="form-group">
                         <input type="tel" name="phone" class="phone" placeholder="Номер телефона" required="">
                         <button type="submit" class="btn btn-green">Заказать звонок</button>
