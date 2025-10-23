@@ -214,6 +214,10 @@ class NedvFormHandler
     {
         // Получаем email получателя из настроек темы или используем admin_email по умолчанию
         $recipient_email = get_theme_mod('forms_recipient_email', get_option('admin_email'));
+        
+        error_log('NedvFormHandler: Email получатель: ' . $recipient_email);
+        error_log('NedvFormHandler: Admin email: ' . get_option('admin_email'));
+        error_log('NedvFormHandler: Theme mod forms_recipient_email: ' . get_theme_mod('forms_recipient_email'));
 
         $email_data = array(
             'to' => $recipient_email,
@@ -221,7 +225,9 @@ class NedvFormHandler
             'message' => $this->get_email_message($data, $form_type),
             'headers' => array('Content-Type: text/html; charset=UTF-8')
         );
-
+        
+        error_log('NedvFormHandler: Подготовленные email данные: ' . print_r($email_data, true));
+        
         return $email_data;
     }
 
@@ -288,12 +294,27 @@ class NedvFormHandler
      */
     private function send_email($email_data)
     {
-        return wp_mail(
+        error_log('NedvFormHandler: Отправка email');
+        error_log('NedvFormHandler: Email данные: ' . print_r($email_data, true));
+        
+        $result = wp_mail(
             $email_data['to'],
             $email_data['subject'],
             $email_data['message'],
             $email_data['headers']
         );
+        
+        error_log('NedvFormHandler: Результат wp_mail: ' . ($result ? 'true' : 'false'));
+        
+        // Проверяем ошибки wp_mail
+        if (!$result) {
+            global $phpmailer;
+            if (isset($phpmailer) && $phpmailer->ErrorInfo) {
+                error_log('NedvFormHandler: Ошибка wp_mail: ' . $phpmailer->ErrorInfo);
+            }
+        }
+        
+        return $result;
     }
 
     /**

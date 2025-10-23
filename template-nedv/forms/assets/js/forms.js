@@ -21,19 +21,10 @@
         bindEvents: function() {
             var self = this;
             
-            // Обработка отправки форм
+            // Обработка отправки форм (только submit событие)
             $(document).on('submit', '.needs-validation', function(e) {
                 e.preventDefault();
                 self.handleFormSubmit($(this));
-            });
-            
-            // Обработка клика по кнопке отправки
-            $(document).on('click', '.btn[type="submit"]', function(e) {
-                var form = $(this).closest('form');
-                if (form.length) {
-                    e.preventDefault();
-                    self.handleFormSubmit(form);
-                }
             });
             
             // Валидация в реальном времени
