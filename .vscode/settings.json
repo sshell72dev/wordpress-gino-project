@@ -1,0 +1,20 @@
+{
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "files.save": true,
+    "files.hotExit": "onExitAndWindowClose",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": true
+    },
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/.git/**": true,
+        "**/wp-content/uploads/**": true,
+        "**/wp-content/cache/**": true
+    },
+    "remote.SSH.remotePlatform": {
+        "your-server": "linux"
+    },
+    "remote.SSH.configFile": "~/.ssh/config"
+}

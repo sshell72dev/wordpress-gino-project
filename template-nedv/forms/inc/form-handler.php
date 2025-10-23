@@ -29,7 +29,7 @@ class NedvFormHandler {
             'nedv-forms',
             get_template_directory_uri() . '/template-nedv/forms/assets/js/forms.js',
             array('jquery'),
-            '1.0.0',
+            '1.0.5',
             true
         );
         

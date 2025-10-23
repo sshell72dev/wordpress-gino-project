@@ -24,7 +24,17 @@ require_once get_template_directory() . '/template-nedv/forms/forms.php';
                 <p class="subtitle">Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.</p>
             </div>
             <div class="form-container">
-                <?php echo nedv_consultation_form(); ?>
+                <form action="" class="forms needs-validation" data-form-type="consultation">
+                    <div class="form-group">
+                        <input type="tel" name="phone" class="phone" placeholder="Номер телефона" required="">
+                        <button type="submit" class="btn btn-green">Заказать звонок</button>
+                    </div>
+                    <label class="checks">
+                        <input class="checkbox" type="checkbox" checked="" name="privacy_agreement">
+                        <span class="checkbox-custom"></span>
+                        <span class="label">Я даю согласие на обработку моих <a href="#">персональных данных</a></span>
+                    </label>
+                </form>
             </div>
         </div>
     </div>

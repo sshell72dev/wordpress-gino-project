@@ -165,6 +165,7 @@
         
         // Валидация формы
         validateForm: function(form) {
+            var self = this;
             var isValid = true;
             var firstErrorField = null;
             
@@ -203,6 +204,7 @@
         
         // Валидация отдельного поля
         validateField: function(field) {
+            var self = this;
             var value = field.val().trim();
             var isValid = true;
             var errorMessage = '';
@@ -377,6 +379,11 @@
                 NedvForms.closeModal($(this));
             });
         }
+    });
+    
+    // Инициализация при загрузке DOM
+    $(document).ready(function() {
+        NedvForms.init();
     });
     
 })(jQuery);

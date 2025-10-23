@@ -18,19 +18,19 @@ require_once get_template_directory() . '/template-nedv/forms/inc/form-handler.p
  */
 function nedv_init_forms() {
     // Подключаем CSS
-    wp_enqueue_style(
+    /*wp_enqueue_style(
         'nedv-forms-css',
         get_template_directory_uri() . '/template-nedv/forms/assets/css/forms.css',
         array(),
         '1.0.0'
-    );
+    );*/
     
     // Подключаем JS
     wp_enqueue_script(
         'nedv-forms-js',
         get_template_directory_uri() . '/template-nedv/forms/assets/js/forms.js',
         array('jquery'),
-        '1.0.0',
+        '1.0.5',
         true
     );
 }
