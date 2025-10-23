@@ -386,6 +386,7 @@ class Nedv_Property_Data_Generator {
         add_action( 'wp_ajax_nopriv_test_images_search', array( $this, 'ajax_test_images' ) );
         add_action( 'wp_ajax_import_acf_fields', array( $this, 'ajax_import_acf_fields' ) );
         add_action( 'wp_ajax_nopriv_import_acf_fields', array( $this, 'ajax_import_acf_fields' ) );
+        add_action( 'wp_ajax_update_rooms_from_titles', array( $this, 'ajax_update_rooms_from_titles' ) );
     }
     
     /**
@@ -539,6 +540,16 @@ class Nedv_Property_Data_Generator {
             'manage_options',
             'nedv-property-generator',
             array( $this, 'admin_page' )
+        );
+
+        // Отдельная страница для обновления rooms по заголовкам
+        add_submenu_page(
+            'tools.php',
+            'Обновить комнаты по заголовкам',
+            'Обновить комнаты',
+            'manage_options',
+            'nedv-update-rooms',
+            array( $this, 'admin_page_update_rooms' )
         );
     }
     
@@ -787,6 +798,159 @@ class Nedv_Property_Data_Generator {
                     complete: function() {
                         $('#generation-progress').hide();
                         $('#generate-data-btn').prop('disabled', false);
+                    }
+                });
+            });
+        });
+        </script>
+        <?php
+    }
+    
+    /**
+     * AJAX обработчик обновления rooms/room по заголовкам
+     */
+    public function ajax_update_rooms_from_titles() {
+        if ( ! defined( 'ABSPATH' ) ) {
+            wp_die( 'Прямой доступ запрещен' );
+        }
+        
+        check_ajax_referer( 'nedv_generate_data', 'nonce' );
+        
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_die( 'Недостаточно прав' );
+        }
+        
+        if ( ! post_type_exists( 'property' ) ) {
+            wp_send_json_error( 'Тип поста "property" не зарегистрирован.' );
+            return;
+        }
+        
+        $dry_run = isset( $_POST['dry_run'] ) && $_POST['dry_run'] === 'true';
+        
+        $properties = get_posts( array(
+            'post_type'      => 'property',
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'fields'         => 'ids',
+        ) );
+        
+        if ( empty( $properties ) ) {
+            wp_send_json_success( array( 'message' => 'Объектов не найдено.' ) );
+            return;
+        }
+        
+        $updated = 0;
+        $skipped = 0;
+        
+        foreach ( $properties as $post_id ) {
+            $title = get_the_title( $post_id );
+            $rooms = null;
+            
+            if ( preg_match( '/^\s*(\d+)\s*[\-–]?\s*комн\.?/iu', $title, $m ) ) {
+                $rooms = intval( $m[1] );
+            } elseif ( preg_match( '/^\s*(\d+)\s*[\-–]?\s*комнат/iu', $title, $m ) ) {
+                $rooms = intval( $m[1] );
+            }
+            
+            if ( $rooms === null ) {
+                $skipped++;
+                continue;
+            }
+            
+            $current_rooms = get_post_meta( $post_id, 'rooms', true );
+            $current_room  = get_post_meta( $post_id, 'room', true );
+            $needs_update = (string) $current_rooms !== (string) $rooms || (string) $current_room !== (string) $rooms;
+            
+            if ( ! $needs_update ) {
+                $skipped++;
+                continue;
+            }
+            
+            if ( ! $dry_run ) {
+                if ( function_exists( 'update_field' ) ) {
+                    update_field( 'rooms', (string) $rooms, $post_id );
+                    update_field( 'room',  (string) $rooms, $post_id );
+                } else {
+                    update_post_meta( $post_id, 'rooms', (string) $rooms );
+                    update_post_meta( $post_id, 'room',  (string) $rooms );
+                }
+            }
+            $updated++;
+        }
+        
+        $message = $dry_run
+            ? sprintf( 'Dry-run: будет обновлено: %d, пропущено: %d', $updated, $skipped )
+            : sprintf( 'Обновлено: %d, пропущено: %d', $updated, $skipped );
+        
+        wp_send_json_success( array( 'message' => $message ) );
+    }
+
+    /**
+     * Отдельная страница админки: Обновление rooms/room по заголовкам
+     */
+    public function admin_page_update_rooms() {
+        ?>
+        <div class="wrap">
+            <h1>Обновить комнаты по заголовкам</h1>
+            <p>Сканирует все объекты типа <code>property</code>, ищет в начале заголовка число комнат (например, "3-комн", "2 комн.", "4-комнатная") и записывает его в метаполя <code>room</code> и <code>rooms</code>.</p>
+
+            <div class="card" style="max-width:840px;">
+                <h2>Запуск</h2>
+                <label style="display:inline-flex;align-items:center;gap:8px;">
+                    <input type="checkbox" id="rooms-dry-run-standalone" checked />
+                    Прогон без изменений (dry-run)
+                </label>
+                <p class="submit">
+                    <button type="button" id="update-rooms-btn-standalone" class="button button-primary">Обновить rooms по заголовкам</button>
+                </p>
+                <div id="rooms-update-results" style="display:none"></div>
+            </div>
+        </div>
+        <script>
+        var ajaxurl = '<?php echo admin_url('admin-ajax.php'); ?>';
+        </script>
+        <script>
+        jQuery(document).ready(function($){
+            $('#update-rooms-btn-standalone').on('click', function(){
+                if (!confirm('Обновить метаполя rooms/room по числу комнат в начале заголовка?')) {
+                    return;
+                }
+                var $btn = $(this);
+                $btn.prop('disabled', true);
+
+                // Собираем данные как FormData для более явной передачи, избегаем "пустых" значений
+                var formData = new FormData();
+                formData.append('action', 'update_rooms_from_titles');
+                formData.append('nonce', '<?php echo wp_create_nonce('nedv_generate_data'); ?>');
+                formData.append('dry_run', $('#rooms-dry-run-standalone').is(':checked') ? 'true' : 'false');
+
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    dataType: 'json',
+                    success: function(response) {
+                        if (response && response.success) {
+                            var d = response.data || {};
+                            var html = '<div class="notice notice-success"><p><strong>' + (d.message || 'Готово') + '</strong></p></div>';
+                            $('#rooms-update-results').html(html).show();
+                        } else {
+                            var err = response && typeof response.data === 'string' ? response.data : 'Ошибка выполнения';
+                            var html = '<div class="notice notice-error"><p><strong>' + err + '</strong></p></div>';
+                            $('#rooms-update-results').html(html).show();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        var errorText = xhr && xhr.responseText ? xhr.responseText : '';
+                        var html = '<div class="notice notice-error"><p><strong>Ошибка соединения: ' + error + '</strong></p><pre>' + errorText + '</pre></div>';
+                        $('#rooms-update-results').html(html).show();
+                        // Для отладки: логируем в консоль весь response
+                        console.error('AJAX error:', status, error, errorText);
+                    },
+                    complete: function() {
+                        $btn.prop('disabled', false);
                     }
                 });
             });

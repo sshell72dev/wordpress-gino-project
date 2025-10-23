@@ -239,6 +239,103 @@ class Nedv_Property_CLI_Command extends WP_CLI_Command {
             }
         }
     }
+
+    /**
+     * Обновляет метаполе комнат по заголовкам объектов.
+     *
+     * Ищет в начале заголовка число комнат: "3-комн", "2 комн.", "4-комнатная" и т.п.
+     * Обновляет оба ключа мета: rooms и room.
+     *
+     * ## OPTIONS
+     *
+     * [--dry-run]
+     * : Показать изменения без сохранения
+     * ---
+     * default: false
+     * ---
+     *
+     * [--status=<status>]
+     * : Статус постов для выборки (publish|any)
+     * ---
+     * default: publish
+     * ---
+     *
+     * ## EXAMPLES
+     *
+     *     wp nedv update-rooms-from-titles
+     *     wp nedv update-rooms-from-titles --dry-run
+     *     wp nedv update-rooms-from-titles --status=any
+     *
+     * @when after_wp_load
+     */
+    public function update_rooms_from_titles( $args, $assoc_args ) {
+        $dry_run = isset( $assoc_args['dry-run'] ) ? filter_var( $assoc_args['dry-run'], FILTER_VALIDATE_BOOLEAN ) : false;
+        $status  = isset( $assoc_args['status'] ) ? sanitize_text_field( $assoc_args['status'] ) : 'publish';
+
+        WP_CLI::log( 'Сканируем объекты для обновления meta rooms/room по заголовкам...' );
+        if ( $dry_run ) {
+            WP_CLI::log( 'Режим dry-run: изменения сохраняться не будут.' );
+        }
+
+        $properties = get_posts( array(
+            'post_type'      => 'property',
+            'posts_per_page' => -1,
+            'post_status'    => $status === 'any' ? 'any' : 'publish',
+            'fields'         => 'ids',
+        ) );
+
+        if ( empty( $properties ) ) {
+            WP_CLI::success( 'Объектов не найдено.' );
+            return;
+        }
+
+        $updated = 0;
+        $skipped = 0;
+
+        foreach ( $properties as $post_id ) {
+            $title = get_the_title( $post_id );
+
+            // Пытаемся извлечь число комнат из начала заголовка
+            $rooms = null;
+            if ( preg_match( '/^\s*(\d+)\s*[\-–]?\s*комн\.?/iu', $title, $m ) ) {
+                $rooms = intval( $m[1] );
+            } elseif ( preg_match( '/^\s*(\d+)\s*[\-–]?\s*комнат/iu', $title, $m ) ) {
+                $rooms = intval( $m[1] );
+            }
+
+            if ( $rooms === null ) {
+                $skipped++;
+                continue;
+            }
+
+            $current_rooms = get_post_meta( $post_id, 'rooms', true );
+            $current_room  = get_post_meta( $post_id, 'room', true );
+            $needs_update = (string) $current_rooms !== (string) $rooms || (string) $current_room !== (string) $rooms;
+
+            if ( $needs_update ) {
+                WP_CLI::log( sprintf( '#%d "%s" -> rooms: %s, room: %s => %d', $post_id, $title, (string) $current_rooms === '' ? '∅' : (string) $current_rooms, (string) $current_room === '' ? '∅' : (string) $current_room, $rooms ) );
+
+                if ( ! $dry_run ) {
+                    if ( function_exists( 'update_field' ) ) {
+                        update_field( 'rooms', (string) $rooms, $post_id );
+                        update_field( 'room',  (string) $rooms, $post_id );
+                    } else {
+                        update_post_meta( $post_id, 'rooms', (string) $rooms );
+                        update_post_meta( $post_id, 'room',  (string) $rooms );
+                    }
+                }
+                $updated++;
+            } else {
+                $skipped++;
+            }
+        }
+
+        if ( $dry_run ) {
+            WP_CLI::success( sprintf( 'Dry-run завершен. Будет обновлено: %d, пропущено: %d', $updated, $skipped ) );
+        } else {
+            WP_CLI::success( sprintf( 'Готово. Обновлено: %d, пропущено: %d', $updated, $skipped ) );
+        }
+    }
 }
 
 // Регистрируем команды WP-CLI

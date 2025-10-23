@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест сортировки</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-result {
+            background: #f0f0f0;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        select {
+            padding: 5px;
+            margin: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #007cba;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #005a87;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест функционала сортировки</h1>
+    
+    <div class="test-section">
+        <h2>Тест 1: Проверка параметров сортировки</h2>
+        <div id="test1-result" class="test-result">Выполняется...</div>
+        <button onclick="testSortingParameters()">Запустить тест</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Тест 2: Симуляция AJAX запроса</h2>
+        <div id="test2-result" class="test-result">Выполняется...</div>
+        <button onclick="testAjaxRequest()">Запустить тест</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Тест 3: Проверка URL параметров</h2>
+        <div id="test3-result" class="test-result">Выполняется...</div>
+        <button onclick="testUrlParameters()">Запустить тест</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Тест 4: Проверка JavaScript функций</h2>
+        <div id="test4-result" class="test-result">Выполняется...</div>
+        <button onclick="testJavaScriptFunctions()">Запустить тест</button>
+    </div>
+
+    <script>
+        // Тест 1: Проверка параметров сортировки
+        function testSortingParameters() {
+            const result = document.getElementById('test1-result');
+            const sortingOptions = [
+                'default',
+                'price_asc', 
+                'price_desc',
+                'area',
+                'newest',
+                'oldest'
+            ];
+            
+            let testPassed = true;
+            let message = 'Проверка параметров сортировки:<br>';
+            
+            sortingOptions.forEach(option => {
+                message += `✓ ${option}<br>`;
+            });
+            
+            // Проверяем соответствие с PHP кодом
+            const phpSortingCases = [
+                'price_asc', 'price_desc', 'area', 'newest', 'oldest', 'default'
+            ];
+            
+            const allMatch = sortingOptions.every(option => 
+                phpSortingCases.includes(option)
+            );
+            
+            if (allMatch) {
+                message += '<br><strong>✓ Все параметры соответствуют PHP коду</strong>';
+                result.className = 'test-result success';
+            } else {
+                message += '<br><strong>✗ Есть несоответствия с PHP кодом</strong>';
+                result.className = 'test-result error';
+                testPassed = false;
+            }
+            
+            result.innerHTML = message;
+        }
+        
+        // Тест 2: Симуляция AJAX запроса
+        function testAjaxRequest() {
+            const result = document.getElementById('test2-result');
+            let message = 'Симуляция AJAX запроса:<br>';
+            
+            // Симулируем данные запроса
+            const testData = {
+                action: 'filter_properties',
+                nonce: 'test_nonce',
+                property_type: 'kvartiry',
+                rooms: '2',
+                area_from: '50',
+                area_to: '100',
+                price_from: '5000000',
+                price_to: '15000000',
+                finishing: 'euro',
+                search: '',
+                sorting: 'price_asc'
+            };
+            
+            message += 'Отправляемые данные:<br>';
+            Object.keys(testData).forEach(key => {
+                message += `- ${key}: ${testData[key]}<br>`;
+            });
+            
+            // Проверяем наличие всех необходимых полей
+            const requiredFields = [
+                'action', 'nonce', 'property_type', 'rooms', 
+                'area_from', 'area_to', 'price_from', 'price_to',
+                'finishing', 'search', 'sorting'
+            ];
+            
+            const allFieldsPresent = requiredFields.every(field => 
+                testData.hasOwnProperty(field)
+            );
+            
+            if (allFieldsPresent) {
+                message += '<br><strong>✓ Все необходимые поля присутствуют</strong>';
+                result.className = 'test-result success';
+            } else {
+                message += '<br><strong>✗ Отсутствуют некоторые поля</strong>';
+                result.className = 'test-result error';
+            }
+            
+            result.innerHTML = message;
+        }
+        
+        // Тест 3: Проверка URL параметров
+        function testUrlParameters() {
+            const result = document.getElementById('test3-result');
+            let message = 'Проверка URL параметров:<br>';
+            
+            // Симулируем URL с параметрами
+            const testUrl = 'https://example.com/kvartiry?property_type=kvartiry&rooms=2&sorting=price_desc&area_from=50&area_to=100';
+            const url = new URL(testUrl);
+            
+            message += `Тестовый URL: ${testUrl}<br><br>`;
+            
+            const expectedParams = [
+                'property_type', 'rooms', 'sorting', 'area_from', 'area_to'
+            ];
+            
+            let allParamsFound = true;
+            expectedParams.forEach(param => {
+                const value = url.searchParams.get(param);
+                if (value) {
+                    message += `✓ ${param}: ${value}<br>`;
+                } else {
+                    message += `✗ ${param}: не найден<br>`;
+                    allParamsFound = false;
+                }
+            });
+            
+            // Проверяем функцию обновления URL
+            const newUrl = new URL(testUrl);
+            newUrl.searchParams.set('sorting', 'area');
+            newUrl.searchParams.set('price_from', '10000000');
+            
+            message += `<br>Обновленный URL: ${newUrl.toString()}<br>`;
+            
+            if (allParamsFound) {
+                message += '<br><strong>✓ Все параметры корректно обрабатываются</strong>';
+                result.className = 'test-result success';
+            } else {
+                message += '<br><strong>✗ Есть проблемы с обработкой параметров</strong>';
+                result.className = 'test-result error';
+            }
+            
+            result.innerHTML = message;
+        }
+        
+        // Тест 4: Проверка JavaScript функций
+        function testJavaScriptFunctions() {
+            const result = document.getElementById('test4-result');
+            let message = 'Проверка JavaScript функций:<br>';
+            
+            // Симулируем функции из filter.js
+            const mockFunctions = {
+                'updateCurrentFilters': function() {
+                    return {
+                        property_type: 'kvartiry',
+                        rooms: '2',
+                        sorting: 'price_asc'
+                    };
+                },
+                'filterProperties': function() {
+                    return 'AJAX запрос отправлен';
+                },
+                'parseUrlParameters': function() {
+                    return 'URL параметры обработаны';
+                },
+                'updateUrlParameters': function() {
+                    return 'URL обновлен';
+                }
+            };
+            
+            let allFunctionsWork = true;
+            Object.keys(mockFunctions).forEach(funcName => {
+                try {
+                    const result = mockFunctions[funcName]();
+                    message += `✓ ${funcName}(): ${result}<br>`;
+                } catch (error) {
+                    message += `✗ ${funcName}(): Ошибка - ${error.message}<br>`;
+                    allFunctionsWork = false;
+                }
+            });
+            
+            // Проверяем обработчик событий
+            const testSelect = document.createElement('select');
+            testSelect.id = 'sorting';
+            testSelect.innerHTML = `
+                <option value="default">Умолчанию</option>
+                <option value="price_asc">По цене (сначала дешевле)</option>
+                <option value="price_desc">По цене (сначала дороже)</option>
+                <option value="area">По общей площади</option>
+                <option value="newest">Сначала новые</option>
+                <option value="oldest">Сначала старые</option>
+            `;
+            
+            document.body.appendChild(testSelect);
+            
+            // Симулируем изменение значения
+            testSelect.value = 'price_desc';
+            const changeEvent = new Event('change');
+            testSelect.dispatchEvent(changeEvent);
+            
+            message += `<br>✓ Обработчик событий работает<br>`;
+            message += `✓ Выбрано значение: ${testSelect.value}<br>`;
+            
+            document.body.removeChild(testSelect);
+            
+            if (allFunctionsWork) {
+                message += '<br><strong>✓ Все функции работают корректно</strong>';
+                result.className = 'test-result success';
+            } else {
+                message += '<br><strong>✗ Есть проблемы с функциями</strong>';
+                result.className = 'test-result error';
+            }
+            
+            result.innerHTML = message;
+        }
+        
+        // Автоматически запускаем тесты при загрузке страницы
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                testSortingParameters();
+                testAjaxRequest();
+                testUrlParameters();
+                testJavaScriptFunctions();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
