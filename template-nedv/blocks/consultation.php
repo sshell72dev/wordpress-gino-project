@@ -10,9 +10,6 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-
-// Подключаем систему форм
-require_once get_template_directory() . '/template-nedv/forms/forms.php';
 ?>
 
 <!-- Блок консультации -->
@@ -33,7 +30,7 @@ require_once get_template_directory() . '/template-nedv/forms/forms.php';
                         <button type="submit" class="btn btn-green">Заказать звонок</button>
                     </div>
                     <label class="checks">
-                        <input class="checkbox" type="checkbox" checked="" name="privacy_agreement">
+                        <input class="checkbox" type="checkbox" checked="" name="privacy_agreement" required>
                         <span class="checkbox-custom"></span>
                         <span class="label">Я даю согласие на обработку моих <a href="#">персональных данных</a></span>
                     </label>

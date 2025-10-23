@@ -34,7 +34,7 @@ function nedv_init_forms()
         'nedv-forms-js',
         get_template_directory_uri() . '/template-nedv/forms/assets/js/forms.js',
         array('jquery'),
-        '1.0.7',
+        '1.0.8',
         true
     );
 }
