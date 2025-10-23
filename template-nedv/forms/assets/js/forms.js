@@ -91,10 +91,15 @@
         handleFormSubmit: function(form) {
             var self = this;
             
+            console.log('Начинаем обработку формы:', form);
+            
             // Проверяем валидность формы
             if (!self.validateForm(form)) {
+                console.log('Форма не прошла валидацию');
                 return false;
             }
+            
+            console.log('Форма прошла валидацию');
             
             // Блокируем кнопку отправки
             var submitBtn = form.find('button[type="submit"], input[type="submit"]');
@@ -103,6 +108,7 @@
             
             // Подготавливаем данные
             var formData = self.prepareFormData(form);
+            console.log('Данные формы:', formData);
             
             // Отправляем AJAX запрос
             $.ajax({
@@ -111,6 +117,7 @@
                 data: formData,
                 dataType: 'json',
                 success: function(response) {
+                    console.log('Ответ сервера:', response);
                     if (response.success) {
                         self.showSuccess(form, response.data.message);
                         self.resetForm(form);
@@ -119,6 +126,7 @@
                     }
                 },
                 error: function(xhr, status, error) {
+                    console.log('Ошибка AJAX:', xhr, status, error);
                     self.showError(form, 'Произошла ошибка. Попробуйте еще раз.');
                 },
                 complete: function() {
@@ -185,7 +193,7 @@
             });
             
             // Проверяем согласие на обработку данных
-            var consentField = form.find('input[name="consent"], input[name="checkbox-test"]');
+            var consentField = form.find('input[name="privacy_agreement"], input[name="consent"], input[name="checkbox-test"]');
             if (consentField.length && !consentField.is(':checked')) {
                 self.showFieldError(consentField, 'Необходимо согласие на обработку персональных данных');
                 isValid = false;

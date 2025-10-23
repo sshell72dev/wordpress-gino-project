@@ -13,10 +13,14 @@ if (!defined('ABSPATH')) {
 // Подключаем обработчик форм
 require_once get_template_directory() . '/template-nedv/forms/inc/form-handler.php';
 
+// Инициализируем обработчик форм
+new NedvFormHandler();
+
 /**
  * Функция для подключения системы форм
  */
-function nedv_init_forms() {
+function nedv_init_forms()
+{
     // Подключаем CSS
     /*wp_enqueue_style(
         'nedv-forms-css',
@@ -24,13 +28,13 @@ function nedv_init_forms() {
         array(),
         '1.0.0'
     );*/
-    
+
     // Подключаем JS
     wp_enqueue_script(
         'nedv-forms-js',
         get_template_directory_uri() . '/template-nedv/forms/assets/js/forms.js',
         array('jquery'),
-        '1.0.5',
+        '1.0.7',
         true
     );
 }
@@ -41,7 +45,8 @@ add_action('wp_enqueue_scripts', 'nedv_init_forms');
 /**
  * Функция для создания HTML формы
  */
-function nedv_create_form($args = array()) {
+function nedv_create_form($args = array())
+{
     $defaults = array(
         'form_type' => 'consultation',
         'form_class' => 'forms needs-validation',
@@ -50,35 +55,36 @@ function nedv_create_form($args = array()) {
         'submit_text' => 'Отправить',
         'submit_class' => 'btn btn-green'
     );
-    
+
     $args = wp_parse_args($args, $defaults);
-    
+
     $form_id = !empty($args['form_id']) ? 'id="' . esc_attr($args['form_id']) . '"' : '';
-    
+
     $html = '<form ' . $form_id . ' class="' . esc_attr($args['form_class']) . '" data-form-type="' . esc_attr($args['form_type']) . '">';
-    
+
     // Добавляем скрытые поля
     $html .= '<input type="hidden" name="form_type" value="' . esc_attr($args['form_type']) . '">';
-    
+
     // Добавляем поля формы
     foreach ($args['fields'] as $field) {
         $html .= nedv_create_form_field($field);
     }
-    
+
     // Добавляем кнопку отправки
     $html .= '<div class="form-group">';
     $html .= '<button type="submit" class="' . esc_attr($args['submit_class']) . '">' . esc_html($args['submit_text']) . '</button>';
     $html .= '</div>';
-    
+
     $html .= '</form>';
-    
+
     return $html;
 }
 
 /**
  * Функция для создания поля формы
  */
-function nedv_create_form_field($args = array()) {
+function nedv_create_form_field($args = array())
+{
     $defaults = array(
         'type' => 'text',
         'name' => '',
@@ -89,11 +95,11 @@ function nedv_create_form_field($args = array()) {
         'class' => '',
         'id' => ''
     );
-    
+
     $args = wp_parse_args($args, $defaults);
-    
+
     $html = '<div class="form-group">';
-    
+
     // Добавляем label если есть
     if (!empty($args['label'])) {
         $html .= '<label for="' . esc_attr($args['id']) . '">' . esc_html($args['label']);
@@ -102,7 +108,7 @@ function nedv_create_form_field($args = array()) {
         }
         $html .= '</label>';
     }
-    
+
     // Создаем поле в зависимости от типа
     switch ($args['type']) {
         case 'textarea':
@@ -116,7 +122,7 @@ function nedv_create_form_field($args = array()) {
             }
             $html .= '>' . esc_textarea($args['value']) . '</textarea>';
             break;
-            
+
         case 'select':
             $html .= '<select';
             $html .= ' name="' . esc_attr($args['name']) . '"';
@@ -126,17 +132,17 @@ function nedv_create_form_field($args = array()) {
                 $html .= ' required';
             }
             $html .= '>';
-            
+
             if (!empty($args['options'])) {
                 foreach ($args['options'] as $value => $text) {
                     $selected = ($value == $args['value']) ? ' selected' : '';
                     $html .= '<option value="' . esc_attr($value) . '"' . $selected . '>' . esc_html($text) . '</option>';
                 }
             }
-            
+
             $html .= '</select>';
             break;
-            
+
         case 'checkbox':
             $html .= '<label class="checks">';
             $html .= '<input type="checkbox"';
@@ -152,7 +158,7 @@ function nedv_create_form_field($args = array()) {
             $html .= '<span class="label">' . esc_html($args['label']) . '</span>';
             $html .= '</label>';
             break;
-            
+
         default: // text, email, tel, etc.
             $html .= '<input type="' . esc_attr($args['type']) . '"';
             $html .= ' name="' . esc_attr($args['name']) . '"';
@@ -166,16 +172,17 @@ function nedv_create_form_field($args = array()) {
             $html .= '>';
             break;
     }
-    
+
     $html .= '</div>';
-    
+
     return $html;
 }
 
 /**
  * Функция для создания формы консультации
  */
-function nedv_consultation_form() {
+function nedv_consultation_form()
+{
     $fields = array(
         array(
             'type' => 'tel',
@@ -215,7 +222,7 @@ function nedv_consultation_form() {
             'id' => 'consultation-consent'
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'consultation',
         'form_id' => 'consultation-form',
@@ -227,7 +234,8 @@ function nedv_consultation_form() {
 /**
  * Функция для создания формы обратного звонка
  */
-function nedv_callback_form() {
+function nedv_callback_form()
+{
     $fields = array(
         array(
             'type' => 'tel',
@@ -253,7 +261,7 @@ function nedv_callback_form() {
             'id' => 'callback-consent'
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'callback',
         'form_id' => 'callback-form',
@@ -265,7 +273,8 @@ function nedv_callback_form() {
 /**
  * Функция для создания формы запроса по недвижимости
  */
-function nedv_property_inquiry_form($property_id = '', $property_title = '') {
+function nedv_property_inquiry_form($property_id = '', $property_title = '')
+{
     $fields = array(
         array(
             'type' => 'tel',
@@ -315,7 +324,7 @@ function nedv_property_inquiry_form($property_id = '', $property_title = '') {
             'id' => 'property-consent'
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'property_inquiry',
         'form_id' => 'property-inquiry-form',
