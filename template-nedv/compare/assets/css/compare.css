@@ -1,0 +1,5 @@
+.compare, .compare-btn { cursor: pointer; }
+.compare-counter { margin-left: 6px; background: #2b7cff; color: #fff; border-radius: 10px; padding: 0 6px; font-size: 12px; line-height: 18px; }
+.compare.active, .compare-btn.active { opacity: .85; }
+
+

@@ -1,0 +1,19 @@
+/**
+ * Стили для модуля "Показать на карте"
+ * 
+ * @package nedv
+ */
+
+/* Дополнительные стили для кнопки, если нужны */
+.filter-btn.icon3 {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn.icon3:hover {
+    opacity: 0.8;
+}
+
+.filter-btn.icon3:active {
+    transform: scale(0.98);
+}

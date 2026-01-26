@@ -62,6 +62,24 @@ function calculateMortgage() {
     if (termValue) termValue.textContent = termYears;
     if (monthlyPayment) monthlyPayment.textContent = formatNumber(Math.round(monthlyPaymentAmount));
     if (requiredIncome) requiredIncome.textContent = formatNumber(Math.round(requiredIncomeAmount));
+
+    // Заполняем скрытые поля форм, если они есть на странице
+    try {
+        const setAll = (name, value) => {
+            document.querySelectorAll('input[name="' + name + '"]').forEach(function (el) {
+                el.value = value;
+            });
+        };
+        setAll('mortgage_property_price', propertyPrice);
+        setAll('mortgage_rate', rate);
+        setAll('mortgage_initial_percent', initialPercentValue);
+        setAll('mortgage_initial_amount', Math.round(initialAmount));
+        setAll('mortgage_term_years', termYears);
+        setAll('mortgage_monthly_payment', Math.round(monthlyPaymentAmount));
+        setAll('mortgage_required_income', Math.round(requiredIncomeAmount));
+    } catch (e) {
+        // no-op
+    }
 }
 
 // Обработчики событий для всех слайдеров

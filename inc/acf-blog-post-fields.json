@@ -1,0 +1,116 @@
+[
+    {
+        "key": "group_nedv_blog_post",
+        "title": "Настройки статьи блога",
+        "fields": [
+            {
+                "key": "field_blog_excerpt",
+                "label": "Краткое описание",
+                "name": "blog_excerpt",
+                "type": "textarea",
+                "instructions": "Краткое описание статьи для карточки в блоге",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Введите краткое описание статьи...",
+                "maxlength": "",
+                "rows": 4,
+                "new_lines": "br"
+            },
+            {
+                "key": "field_blog_image",
+                "label": "Изображение для блога",
+                "name": "blog_image",
+                "type": "image",
+                "instructions": "Изображение для отображения в списке статей блога",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_blog_featured",
+                "label": "Рекомендуемая статья",
+                "name": "blog_featured",
+                "type": "true_false",
+                "instructions": "Отметить статью как рекомендуемую",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_blog_category",
+                "label": "Категория статьи",
+                "name": "blog_category",
+                "type": "select",
+                "instructions": "Выберите категорию статьи",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "news": "Новости",
+                    "tips": "Советы",
+                    "market": "Рынок недвижимости",
+                    "investment": "Инвестиции",
+                    "design": "Дизайн и интерьер",
+                    "legal": "Правовые вопросы"
+                },
+                "default_value": "",
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "ajax": 0,
+                "placeholder": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Дополнительные поля для статей блога"
+    }
+]

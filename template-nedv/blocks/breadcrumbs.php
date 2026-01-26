@@ -37,6 +37,25 @@ if (is_tax('property_type')) {
             'active' => true
         );
     }
+} elseif (is_post_type_archive('developer')) {
+    // Архив застройщиков
+    $breadcrumbs[] = array(
+        'title' => 'Застройщики',
+        'url' => '',
+        'active' => true
+    );
+} elseif (is_singular('developer')) {
+    // Страница одного застройщика
+    $breadcrumbs[] = array(
+        'title' => 'Застройщики',
+        'url' => get_post_type_archive_link('developer'),
+        'active' => false
+    );
+    $breadcrumbs[] = array(
+        'title' => get_the_title(),
+        'url' => '',
+        'active' => true
+    );
 } elseif (is_page()) {
     $page_title = get_the_title();
     $breadcrumbs[] = array(

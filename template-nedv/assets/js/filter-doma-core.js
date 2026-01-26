@@ -218,8 +218,8 @@
     generateHouseCard(house) {
         return `
             <div class="offer-item">
-                <a href="${house.permalink}">
-                    <div class="offer-image">
+                <div class="offer-image">
+                    <a href="${house.permalink}">
                         <div class="swiper offerSwiper">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
@@ -232,12 +232,12 @@
                             </div>
                             <div class="swiper-pagination"></div>
                         </div>
-                        <div class="offer-info flex">
-                            <span class="offer-id">ID ${house.id}</span>
-                            <span class="favorite-btn"></span>
-                        </div>
+                    </a>
+                    <div class="offer-info flex">
+                        <span class="offer-id">ID ${house.id}</span>
+                        <span class="favorite-btn"></span>
                     </div>
-                </a>
+                </div>
                 <div class="offer-content">
                     <div class="offer-title">
                         <a href="${house.permalink}"><span>${house.title}</span></a>
@@ -263,8 +263,8 @@
                     <div class="offer-price flex">
                         <div class="price-block">
                             ${house.old_price ? `<span class="old-price">${this.formatPrice(house.old_price)} ₽</span>` : ''}
-                            <span class="current-price">${this.formatPrice(house.price)} ₽</span>
-                            <span class="price-meter"></span>
+                            <span class="current-price">${this.formatPrice(house.price)} ₽ <span class="analysis"></span></span>
+                            ${house.price && house.area ? `<span class="price-meter">${this.formatPrice(Math.round(house.price / house.area))} ₽/м²</span>` : ''}
                         </div>
                         <div class="offer-btn">
                             <a href="tel:+76776008808" class="btn btn-outline-green">+7 (677) 600-88-08</a>

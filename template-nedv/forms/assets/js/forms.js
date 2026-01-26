@@ -10,11 +10,18 @@
     // Основной объект для работы с формами
     window.NedvForms = {
         
+        // Флаг инициализации
+        initialized: false,
+        
         // Инициализация
         init: function() {
+            if (this.initialized) {
+                return;
+            }
             this.bindEvents();
             this.initPhoneMask();
             this.initValidation();
+            this.initialized = true;
         },
         
         // Привязка событий
@@ -82,15 +89,19 @@
         handleFormSubmit: function(form) {
             var self = this;
             
-            console.log('Начинаем обработку формы:', form);
-            
-            // Проверяем валидность формы
-            if (!self.validateForm(form)) {
-                console.log('Форма не прошла валидацию');
+            // Проверяем, не отправляется ли форма уже
+            if (form.data('submitting')) {
                 return false;
             }
             
-            console.log('Форма прошла валидацию');
+            // Отмечаем форму как отправляемую
+            form.data('submitting', true);
+            
+            // Проверяем валидность формы
+            if (!self.validateForm(form)) {
+                form.data('submitting', false); // Сбрасываем флаг
+                return false;
+            }
             
             // Блокируем кнопку отправки
             var submitBtn = form.find('button[type="submit"], input[type="submit"]');
@@ -99,7 +110,6 @@
             
             // Подготавливаем данные
             var formData = self.prepareFormData(form);
-            console.log('Данные формы:', formData);
             
             // Отправляем AJAX запрос
             $.ajax({
@@ -108,7 +118,6 @@
                 data: formData,
                 dataType: 'json',
                 success: function(response) {
-                    console.log('Ответ сервера:', response);
                     if (response.success) {
                         self.showSuccess(form, response.data.message);
                         self.resetForm(form);
@@ -117,12 +126,13 @@
                     }
                 },
                 error: function(xhr, status, error) {
-                    console.log('Ошибка AJAX:', xhr, status, error);
                     self.showError(form, 'Произошла ошибка. Попробуйте еще раз.');
                 },
                 complete: function() {
                     // Разблокируем кнопку
                     submitBtn.prop('disabled', false).text(originalText);
+                    // Сбрасываем флаг отправки
+                    form.data('submitting', false);
                 }
             });
         },
@@ -260,8 +270,8 @@
             // Удаляем предыдущее сообщение об ошибке
             field.siblings('.invalid-feedback').remove();
             
-            // Добавляем новое сообщение
-            field.after('<div class="invalid-feedback">' + message + '</div>');
+            // Не добавляем invalid-feedback div (убрано по требованию)
+            // field.after('<div class="invalid-feedback">' + message + '</div>');
         },
         
         // Очистить ошибку поля
@@ -353,11 +363,6 @@
         }
     };
     
-    // Инициализация при загрузке DOM
-    $(document).ready(function() {
-        NedvForms.init();
-    });
-    
     // Обработка клика по кнопкам закрытия модальных окон
     $(document).on('click', '.close-modal', function() {
         var modal = $(this).closest('.modal');
@@ -382,7 +387,11 @@
     
     // Инициализация при загрузке DOM
     $(document).ready(function() {
-        NedvForms.init();
+        try {
+            NedvForms.init();
+        } catch (error) {
+            // Ошибка инициализации
+        }
     });
     
 })(jQuery);

@@ -1,0 +1,449 @@
+[
+    {
+        "key": "group_footer_fields",
+        "title": "Настройки футера",
+        "fields": [
+            {
+                "key": "field_footer_contacts_section",
+                "label": "Контакты",
+                "name": "footer_contacts",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_footer_address",
+                        "label": "Адрес",
+                        "name": "address",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "ул. Арбатская 1, г. Подольск",
+                        "placeholder": "Введите адрес",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_email",
+                        "label": "Email",
+                        "name": "email",
+                        "type": "email",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "rent@haus.ru",
+                        "placeholder": "email@example.com",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_footer_phone",
+                        "label": "Телефон",
+                        "name": "phone",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "+7 (999) 000 98 80",
+                        "placeholder": "+7 (999) 000 00 00",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_schedule_text",
+                        "label": "График работы (основной текст)",
+                        "name": "schedule_text",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Ежедневно",
+                        "placeholder": "Например: Ежедневно",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_schedule_time",
+                        "label": "График работы (время)",
+                        "name": "schedule_time",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "с 9:00 до 21:00",
+                        "placeholder": "с 9:00 до 21:00",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_map_url",
+                        "label": "URL карты (iframe)",
+                        "name": "map_url",
+                        "type": "text",
+                        "instructions": "Вставьте URL для iframe карты (Яндекс.Карты, Google Maps и т.д.)",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "https://yandex.ru/map-widget/v1/-/CHG8MQZS?embed=1&mode=search",
+                        "placeholder": "https://yandex.ru/map-widget/v1/...",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_route_url",
+                        "label": "Ссылка «Построить маршрут»",
+                        "name": "route_url",
+                        "type": "text",
+                        "instructions": "Укажите ссылку для построения маршрута (Яндекс/Google карты)",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "https://yandex.ru/maps/?rtext=...",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_footer_navigation_section",
+                "label": "Навигация",
+                "name": "footer_navigation",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_footer_description",
+                        "label": "Описание под логотипом",
+                        "name": "description",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Продажа элитной недвижимости в Москве и МО",
+                        "placeholder": "Краткое описание компании",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_social",
+                        "label": "Социальные сети",
+                        "name": "social_networks",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "Добавить соц. сеть",
+                        "sub_fields": [
+                            {
+                                "key": "field_social_type",
+                                "label": "Тип",
+                                "name": "type",
+                                "type": "select",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "choices": {
+                                    "whatsapp": "WhatsApp",
+                                    "telegram": "Telegram",
+                                    "vk": "VKontakte",
+                                    "facebook": "Facebook",
+                                    "instagram": "Instagram",
+                                    "youtube": "YouTube"
+                                },
+                                "default_value": "whatsapp",
+                                "allow_null": 0,
+                                "multiple": 0,
+                                "ui": 0,
+                                "return_format": "value",
+                                "ajax": 0,
+                                "placeholder": ""
+                            },
+                            {
+                                "key": "field_social_url",
+                                "label": "URL",
+                                "name": "url",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "#",
+                                "placeholder": "https://...",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_social_text",
+                                "label": "Текст ссылки (опционально)",
+                                "name": "text",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "Например: Написать в WhatsApp",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": ""
+                            },
+                            {
+                                "key": "field_social_icon",
+                                "label": "Иконка (опционально)",
+                                "name": "icon",
+                                "type": "image",
+                                "instructions": "Загрузите SVG/PNG иконку. Если не задано — используется стандартная по типу.",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "thumbnail",
+                                "library": "all"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_footer_bottom_section",
+                "label": "Нижняя часть футера",
+                "name": "footer_bottom",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_footer_privacy_link",
+                        "label": "Ссылка на политику конфиденциальности",
+                        "name": "privacy_link",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "/privacy-policy",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_map_link",
+                        "label": "Ссылка на карту (текст: 'Поиск по карте')",
+                        "name": "map_link",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "/map",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_catalog_link",
+                        "label": "Ссылка на каталог (текст: 'Каталог застройщиков')",
+                        "name": "catalog_link",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "/developers",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_banks_section",
+                "label": "Банки",
+                "name": "banks",
+                "type": "repeater",
+                "instructions": "Настройка банков для ипотечного калькулятора. Если не заполнено, будут использованы значения по умолчанию.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "collapsed": "",
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить банк",
+                "sub_fields": [
+                    {
+                        "key": "field_bank_name",
+                        "label": "Название банка",
+                        "name": "name",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "Например: ВТБ",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_bank_logo",
+                        "label": "Логотип банка",
+                        "name": "logo",
+                        "type": "image",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "thumbnail",
+                        "library": "all"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-footer"
+                }
+            ]
+        ],
+        "modified": 1736700000,
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки футера сайта",
+        "show_in_rest": 0
+    }
+]
+

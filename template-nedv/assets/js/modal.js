@@ -22,32 +22,47 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Используем делегирование событий для открытия модального окна
-    document.body.addEventListener('click', function(event) {
-        const button = event.target.closest('.btn-modal');
-        if (button) {
-            const modalId = button.getAttribute('data-modal');
-            const title = button.getAttribute('data-title');
+    // Функция для открытия модалки
+    function handleModalOpen(event, button) {
+        // preventDefault для кнопок
+        if (button.tagName === 'BUTTON' || button.tagName === 'A') {
+            event.preventDefault();
+        }
+        
+        // Выполняем логику открытия модалки
+        const modalId = button.getAttribute('data-modal');
+        const title = button.getAttribute('data-title');
+        if (modalId) {
             const modal = document.querySelector(modalId);
             if (modal) {
+                closeAllModals(); // Закрываем все открытые модальные окна
                 modal.classList.remove('hidden');
                 document.body.classList.add('lock'); // Добавляем класс lock к body
                 const modalTitle = modal.querySelector('.modal-title');
                 if (title && modalTitle) {
                     modalTitle.textContent = title;
                 }
+                // Останавливаем всплытие ПОСЛЕ успешного открытия модалки
+                event.stopPropagation();
+                event.stopImmediatePropagation();
             }
         }
-    });
-
-    // Открытие модального окна
-    document.body.addEventListener('click', function(event) {
+    }
+    
+    // Основной обработчик на capture phase для раннего перехвата
+    // Это гарантирует обработку до Swiper
+    document.addEventListener('click', function(event) {
         const button = event.target.closest('.btn-modal');
         if (button) {
-            event.preventDefault();
-            const modalId = button.getAttribute('data-modal');
-            closeAllModals(); // Закрываем все открытые модальные окна
-            openModal(modalId);
+            handleModalOpen(event, button);
+        }
+    }, true);
+    
+    // Дополнительный обработчик на bubble phase для случаев, когда capture phase не сработал
+    document.body.addEventListener('click', function(event) {
+        const button = event.target.closest('.btn-modal');
+        if (button && !event.defaultPrevented) {
+            handleModalOpen(event, button);
         }
     });
 

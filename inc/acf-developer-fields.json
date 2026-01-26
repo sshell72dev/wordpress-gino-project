@@ -1,0 +1,288 @@
+[
+    {
+        "key": "group_nedv_developer",
+        "title": "Поля застройщика",
+        "fields": [
+            {
+                "key": "field_developer_logo",
+                "label": "Логотип застройщика",
+                "name": "developer_logo",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Загрузите логотип застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_developer_founded_year",
+                "label": "Год основания",
+                "name": "developer_founded_year",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Год основания компании",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "2006",
+                "placeholder": "2006",
+                "min": 1800,
+                "max": 2030,
+                "step": ""
+            },
+            {
+                "key": "field_developer_houses_completed",
+                "label": "Домов сдано",
+                "name": "developer_houses_completed",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Количество сданных домов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "1",
+                "placeholder": "1",
+                "min": 0,
+                "max": 1000,
+                "step": ""
+            },
+            {
+                "key": "field_developer_total_objects",
+                "label": "Объектов всего",
+                "name": "developer_total_objects",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Общее количество объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "1",
+                "placeholder": "1",
+                "min": 0,
+                "max": 10000,
+                "step": ""
+            },
+            {
+                "key": "field_developer_objects_under_construction",
+                "label": "Объектов строится",
+                "name": "developer_objects_under_construction",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Количество объектов в строительстве",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "0",
+                "placeholder": "0",
+                "min": 0,
+                "max": 1000,
+                "step": ""
+            },
+            {
+                "key": "field_developer_description",
+                "label": "Описание застройщика",
+                "name": "developer_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подробное описание деятельности застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Компания занимается реализацией девелоперских проектов в сегменте элитной недвижимости Москвы. Компания полностью контролирует процесс создания объекта на всех этапах, начиная от разработки концепции и выбора места, завершая этапом продаж.",
+                "placeholder": "Описание деятельности застройщика...",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 5
+            },
+            {
+                "key": "field_developer_website",
+                "label": "Веб-сайт",
+                "name": "website",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Официальный веб-сайт застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "https://example.com",
+                "placeholder": "https://example.com"
+            },
+            {
+                "key": "field_developer_phone",
+                "label": "Телефон",
+                "name": "phone",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Контактный телефон застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "+7 (999) 000 98 80",
+                "placeholder": "+7 (999) 000 98 80",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_contact_button_text",
+                "label": "Текст кнопки контактов",
+                "name": "developer_contact_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Текст для кнопки контактов застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Контакты застройщика",
+                "placeholder": "Контакты застройщика",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_objects_title",
+                "label": "Заголовок секции объектов",
+                "name": "developer_objects_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок для секции объектов застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Объекты застройщика",
+                "placeholder": "Объекты застройщика",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_objects_subtitle",
+                "label": "Подзаголовок секции объектов",
+                "name": "developer_objects_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подзаголовок для секции объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 2
+            },
+            {
+                "key": "field_developer_map_title",
+                "label": "Заголовок карты объектов",
+                "name": "developer_map_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок для секции карты объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Объекты на карте",
+                "placeholder": "Объекты на карте",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_map_description",
+                "label": "Описание карты объектов",
+                "name": "developer_map_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Описание для секции карты объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Тут вы можете найти необходимый объект застройщика на карте или через строку поиска",
+                "placeholder": "Тут вы можете найти необходимый объект застройщика на карте или через строку поиска",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 2
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "developer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Дополнительные поля для застройщиков",
+        "show_in_rest": 0
+    }
+]

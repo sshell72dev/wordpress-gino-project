@@ -1,0 +1,57 @@
+[
+    {
+        "key": "group_nedv_404",
+        "title": "Настройки страницы 404",
+        "fields": [
+            {
+                "key": "field_error_404_title",
+                "label": "Заголовок страницы 404",
+                "name": "error_404_title",
+                "type": "text",
+                "default_value": "Страница не найдена",
+                "placeholder": "Страница не найдена"
+            },
+            {
+                "key": "field_error_404_description",
+                "label": "Описание страницы 404",
+                "name": "error_404_description",
+                "type": "textarea",
+                "default_value": "Страница не найдена или находится в разработке",
+                "placeholder": "Страница не найдена или находится в разработке"
+            },
+            {
+                "key": "field_error_404_button_text",
+                "label": "Текст кнопки",
+                "name": "error_404_button_text",
+                "type": "text",
+                "default_value": "Перейти на главную",
+                "placeholder": "Перейти на главную"
+            },
+            {
+                "key": "field_error_404_button_url",
+                "label": "URL кнопки",
+                "name": "error_404_button_url",
+                "type": "text",
+                "default_value": "",
+                "placeholder": "Оставьте пустым для главной страницы"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для страницы 404"
+    }
+]

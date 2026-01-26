@@ -37,7 +37,8 @@ get_header();
 									+
 								</p>
 								<p class="numbers-description">
-									<?php esc_html_e('лет на рынке недвижимости', 'nedv'); ?></p>
+									<?php esc_html_e('лет на рынке недвижимости', 'nedv'); ?>
+								</p>
 							</div>
 							<div class="numbers__item">
 								<p class="numbers-value">
@@ -45,7 +46,8 @@ get_header();
 									+
 								</p>
 								<p class="numbers-description">
-									<?php esc_html_e('объектов жилой и коммерческой недвижимости', 'nedv'); ?></p>
+									<?php esc_html_e('объектов жилой и коммерческой недвижимости', 'nedv'); ?>
+								</p>
 							</div>
 						</div>
 					</div>
@@ -60,7 +62,8 @@ get_header();
 						<img src="<?php echo esc_url(get_template_directory_uri() . '/template-nedv/assets/img/icon-offer2.svg'); ?>"
 							alt="<?php esc_attr_e('Более 25000 объектов в базе', 'nedv'); ?>">
 						<p><?php esc_html_e('Более 25000 объектов', 'nedv'); ?>
-							<span><?php esc_html_e('в базе', 'nedv'); ?></span></p>
+							<span><?php esc_html_e('в базе', 'nedv'); ?></span>
+						</p>
 					</div>
 					<div class="benblk">
 						<img src="<?php echo esc_url(get_template_directory_uri() . '/template-nedv/assets/img/icon-offer3.svg'); ?>"
@@ -183,7 +186,8 @@ get_header();
 								alt="">
 							<div class="blog-info">
 								<p class="blog-title"><?php esc_html_e('Пентхаусы с видом на', 'nedv'); ?>
-									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span></p>
+									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span>
+								</p>
 								<p class="blog-text">
 									<?php esc_html_e('Выполнена отделка с применением натуральных материалов, установлена качественная мебель из массива дерева, добавлены элементы декора в едином стиле, обеспечивающие уют и комфорт в интерьере.', 'nedv'); ?>
 								</p>
@@ -197,7 +201,8 @@ get_header();
 								alt="">
 							<div class="blog-info">
 								<p class="blog-title"><?php esc_html_e('Пентхаусы с видом на', 'nedv'); ?>
-									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span></p>
+									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span>
+								</p>
 								<p class="blog-text">
 									<?php esc_html_e('В современном оформлении помещений дизайнеры все чаще используют природные оттенки, натуральные материалы и минималистичные формы, создавая гармоничное и функциональное пространство.', 'nedv'); ?>
 								</p>
@@ -211,7 +216,8 @@ get_header();
 								alt="">
 							<div class="blog-info">
 								<p class="blog-title"><?php esc_html_e('Пентхаусы с видом на', 'nedv'); ?>
-									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span></p>
+									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span>
+								</p>
 								<p class="blog-text">
 									<?php esc_html_e('Выполнена отделка с применением натуральных материалов, установлена качественная мебель из массива дерева, добавлены элементы декора в едином стиле, обеспечивающие уют и комфорт в интерьере.', 'nedv'); ?>
 								</p>
@@ -225,7 +231,8 @@ get_header();
 								alt="">
 							<div class="blog-info">
 								<p class="blog-title"><?php esc_html_e('Пентхаусы с видом на', 'nedv'); ?>
-									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span></p>
+									<span><?php esc_html_e('Москву-реку', 'nedv'); ?></span>
+								</p>
 								<p class="blog-text">
 									<?php esc_html_e('В современном оформлении помещений дизайнеры все чаще используют природные оттенки, натуральные материалы и минималистичные формы, создавая гармоничное и функциональное пространство.', 'nedv'); ?>
 								</p>
@@ -240,7 +247,7 @@ get_header();
 				</div>
 			</div>
 			<div class="all">
-				<a href="#" class="btn btn-outline-blue"><?php esc_html_e('Все статьи', 'nedv'); ?></a>
+				<a href="/blog/" class="btn btn-outline-blue"><?php esc_html_e('Все статьи', 'nedv'); ?></a>
 			</div>
 		</div>
 	</section>
@@ -257,8 +264,8 @@ get_header();
 				<div class="form-container">
 					<form action="" class="forms needs-validation">
 						<div class="form-group">
-							<input type="tel" class="phone"
-								placeholder="<?php esc_attr_e('Номер телефона', 'nedv'); ?>" required>
+							<input type="tel" class="phone" placeholder="<?php esc_attr_e('Номер телефона', 'nedv'); ?>"
+								required>
 							<button type="submit"
 								class="btn btn-green"><?php esc_html_e('Заказать звонок', 'nedv'); ?></button>
 						</div>

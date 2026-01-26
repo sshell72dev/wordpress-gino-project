@@ -12,14 +12,15 @@ if (!defined('ABSPATH')) {
 /**
  * Get house filter data via AJAX
  */
-function nedv_get_house_filter_data() {
+function nedv_get_house_filter_data()
+{
     // Verify nonce
     if (!wp_verify_nonce($_POST['nonce'], 'nedv_ajax_nonce')) {
         wp_die('Security check failed');
     }
-    
+
     global $wpdb;
-    
+
     $response = [
         'property_types' => [],
         'rooms' => [],
@@ -27,7 +28,7 @@ function nedv_get_house_filter_data() {
         'finishing' => [],
         'districts' => []
     ];
-    
+
     // Add static property types for houses
     $response['property_types'] = [
         [
@@ -51,7 +52,7 @@ function nedv_get_house_filter_data() {
             'count' => 0
         ]
     ];
-    
+
     // Add static rooms for houses
     $response['rooms'] = [
         [
@@ -80,7 +81,7 @@ function nedv_get_house_filter_data() {
             'count' => 0
         ]
     ];
-    
+
     // Add static floors for houses
     $response['floors'] = [
         [
@@ -99,7 +100,7 @@ function nedv_get_house_filter_data() {
             'count' => 0
         ]
     ];
-    
+
     // Add static finishing options for houses
     $response['finishing'] = [
         [
@@ -138,7 +139,7 @@ function nedv_get_house_filter_data() {
             'count' => 0
         ]
     ];
-    
+
     // Get districts with counts
     $districts = $wpdb->get_results("
         SELECT DISTINCT pm.meta_value as value, pm.meta_value as label, COUNT(*) as count
@@ -152,7 +153,7 @@ function nedv_get_house_filter_data() {
         GROUP BY pm.meta_value
         ORDER BY pm.meta_value
     ");
-    
+
     foreach ($districts as $district) {
         $response['districts'][] = [
             'value' => $district->value,
@@ -160,22 +161,23 @@ function nedv_get_house_filter_data() {
             'count' => $district->count
         ];
     }
-    
+
     // Debug: Log the response
     error_log('House filter data response: ' . print_r($response, true));
-    
+
     wp_send_json_success($response);
 }
 
 /**
  * Filter houses via AJAX
  */
-function nedv_filter_houses() {
+function nedv_filter_houses()
+{
     // Verify nonce
     if (!wp_verify_nonce($_POST['nonce'], 'nedv_ajax_nonce')) {
         wp_die('Security check failed');
     }
-    
+
     // Sanitize input parameters
     $property_type = sanitize_text_field($_POST['property_type'] ?? '');
     $rooms = sanitize_text_field($_POST['rooms'] ?? '');
@@ -191,7 +193,7 @@ function nedv_filter_houses() {
     $search = sanitize_text_field($_POST['search'] ?? '');
     $page = intval($_POST['page'] ?? 1);
     $per_page = intval($_POST['per_page'] ?? 12);
-    
+
     // Build query arguments
     $args = [
         'post_type' => 'property',
@@ -201,7 +203,7 @@ function nedv_filter_houses() {
         'meta_query' => [],
         'tax_query' => []
     ];
-    
+
     // Add property type filter
     if (!empty($property_type)) {
         $args['meta_query'][] = [
@@ -210,16 +212,16 @@ function nedv_filter_houses() {
             'compare' => '='
         ];
     }
-    
+
     // Add rooms filter
     if (!empty($rooms)) {
         $args['meta_query'][] = [
-            'key' => 'bedrooms',
+            'key' => 'rooms',
             'value' => $rooms,
             'compare' => '='
         ];
     }
-    
+
     // Add floors filter
     if (!empty($floors)) {
         $args['meta_query'][] = [
@@ -228,7 +230,7 @@ function nedv_filter_houses() {
             'compare' => '='
         ];
     }
-    
+
     // Add finishing filter
     if (!empty($finishing)) {
         $args['meta_query'][] = [
@@ -237,7 +239,7 @@ function nedv_filter_houses() {
             'compare' => '='
         ];
     }
-    
+
     // Add district filter
     if (!empty($district)) {
         $args['meta_query'][] = [
@@ -246,14 +248,14 @@ function nedv_filter_houses() {
             'compare' => '='
         ];
     }
-    
+
     // Add area range filter
     if (!empty($area_min) || !empty($area_max)) {
         $area_query = [
             'key' => 'area',
             'type' => 'NUMERIC'
         ];
-        
+
         if (!empty($area_min) && !empty($area_max)) {
             $area_query['value'] = [$area_min, $area_max];
             $area_query['compare'] = 'BETWEEN';
@@ -264,17 +266,17 @@ function nedv_filter_houses() {
             $area_query['value'] = $area_max;
             $area_query['compare'] = '<=';
         }
-        
+
         $args['meta_query'][] = $area_query;
     }
-    
+
     // Add price range filter
     if (!empty($price_min) || !empty($price_max)) {
         $price_query = [
             'key' => 'price',
             'type' => 'NUMERIC'
         ];
-        
+
         if (!empty($price_min) && !empty($price_max)) {
             $price_query['value'] = [$price_min, $price_max];
             $price_query['compare'] = 'BETWEEN';
@@ -285,17 +287,17 @@ function nedv_filter_houses() {
             $price_query['value'] = $price_max;
             $price_query['compare'] = '<=';
         }
-        
+
         $args['meta_query'][] = $price_query;
     }
-    
+
     // Add land area range filter
     if (!empty($land_area_min) || !empty($land_area_max)) {
         $land_area_query = [
             'key' => 'land_area',
             'type' => 'NUMERIC'
         ];
-        
+
         if (!empty($land_area_min) && !empty($land_area_max)) {
             $land_area_query['value'] = [$land_area_min, $land_area_max];
             $land_area_query['compare'] = 'BETWEEN';
@@ -306,24 +308,24 @@ function nedv_filter_houses() {
             $land_area_query['value'] = $land_area_max;
             $land_area_query['compare'] = '<=';
         }
-        
+
         $args['meta_query'][] = $land_area_query;
     }
-    
+
     // Add search filter
     if (!empty($search)) {
         $args['s'] = $search;
     }
-    
+
     // Execute query
     $query = new WP_Query($args);
-    
+
     $houses = [];
-    
+
     if ($query->have_posts()) {
         while ($query->have_posts()) {
             $query->the_post();
-            
+
             $house = [
                 'id' => get_the_ID(),
                 'title' => get_the_title(),
@@ -333,7 +335,7 @@ function nedv_filter_houses() {
                 'price' => get_post_meta(get_the_ID(), 'price', true),
                 'old_price' => get_post_meta(get_the_ID(), 'old_price', true),
                 'area' => get_post_meta(get_the_ID(), 'area', true),
-                'bedrooms' => get_post_meta(get_the_ID(), 'bedrooms', true),
+                'rooms' => get_post_meta(get_the_ID(), 'rooms', true),
                 'floors' => get_post_meta(get_the_ID(), 'floors', true),
                 'land_area' => get_post_meta(get_the_ID(), 'land_area', true),
                 'finishing' => get_post_meta(get_the_ID(), 'finishing', true),
@@ -345,7 +347,7 @@ function nedv_filter_houses() {
                 'property_type' => get_post_meta(get_the_ID(), 'property_type', true),
                 'images' => []
             ];
-            
+
             // Get house images
             $images = get_post_meta(get_the_ID(), 'images', true);
             if ($images && is_array($images)) {
@@ -354,7 +356,7 @@ function nedv_filter_houses() {
                 // Fallback to featured image
                 $house['images'] = [$house['thumbnail']];
             }
-            
+
             // Get developer info
             $developer_id = get_post_meta(get_the_ID(), 'developer', true);
             if ($developer_id) {
@@ -367,13 +369,13 @@ function nedv_filter_houses() {
                     ];
                 }
             }
-            
+
             $houses[] = $house;
         }
     }
-    
+
     wp_reset_postdata();
-    
+
     $response = [
         'houses' => $houses,
         'total' => $query->found_posts,
@@ -381,21 +383,22 @@ function nedv_filter_houses() {
         'per_page' => $per_page,
         'max_pages' => $query->max_num_pages
     ];
-    
+
     wp_send_json_success($response);
 }
 
 /**
  * Enqueue house filter scripts
  */
-function nedv_enqueue_house_filter_scripts() {
+function nedv_enqueue_house_filter_scripts()
+{
     // Only load on house-related pages (doma, taunhausy, poselki, usadby)
     if (is_tax('property_type') && (is_tax('property_type', 'doma') || is_tax('property_type', 'taunhausy') || is_tax('property_type', 'poselki') || is_tax('property_type', 'usadby'))) {
         wp_enqueue_script('nedv-filter-doma-core', get_template_directory_uri() . '/template-nedv/assets/js/filter-doma-core.js', ['jquery'], '1.0.0', true);
         wp_enqueue_script('nedv-custom-select-doma', get_template_directory_uri() . '/template-nedv/assets/js/custom-select-doma.js', ['jquery'], '1.0.0', true);
         wp_enqueue_script('nedv-filter-ui-doma', get_template_directory_uri() . '/template-nedv/assets/js/filter-ui-doma.js', ['jquery'], '1.0.0', true);
         wp_enqueue_script('nedv-filter-doma', get_template_directory_uri() . '/template-nedv/assets/js/filter-doma.js', ['jquery', 'nedv-filter-doma-core', 'nedv-custom-select-doma', 'nedv-filter-ui-doma'], '1.0.0', true);
-        
+
         // Localize script with AJAX data
         wp_localize_script('nedv-filter-doma', 'nedv_ajax', [
             'ajax_url' => admin_url('admin-ajax.php'),
@@ -412,5 +415,5 @@ add_action('wp_ajax_nopriv_get_house_filter_data', 'nedv_get_house_filter_data')
 add_action('wp_ajax_filter_houses', 'nedv_filter_houses');
 add_action('wp_ajax_nopriv_filter_houses', 'nedv_filter_houses');
 
-// Enqueue scripts
-add_action('wp_enqueue_scripts', 'nedv_enqueue_house_filter_scripts');
+// Enqueue scripts - ОТКЛЮЧЕНО: используется новый doma-filter из template-nedv/filters/doma-filter/
+// add_action('wp_enqueue_scripts', 'nedv_enqueue_house_filter_scripts');

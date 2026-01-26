@@ -8,9 +8,10 @@
 get_header();
 
 // Функция для получения данных фильтров
-function get_filter_data_for_template() {
+function get_filter_data_for_template()
+{
 	global $wpdb;
-	
+
 	// Определяем текущий тип недвижимости
 	$current_property_type = '';
 	if (is_tax('property_type')) {
@@ -19,15 +20,15 @@ function get_filter_data_for_template() {
 			$current_property_type = $current_term->slug;
 		}
 	}
-	
+
 	// Fallback на квартиры
 	if (empty($current_property_type)) {
 		$current_property_type = 'kvartiry';
 	}
-	
+
 	// Делаем переменную доступной глобально
 	$GLOBALS['current_property_type'] = $current_property_type;
-	
+
 	$data = array(
 		'property_types' => array(),
 		'rooms_options' => array(),
@@ -35,7 +36,7 @@ function get_filter_data_for_template() {
 		'area_range' => array('min' => 0, 'max' => 0),
 		'price_range' => array('min' => 0, 'max' => 0),
 	);
-	
+
 	// Получаем типы недвижимости
 	$property_types_query = "
 		SELECT t.slug, t.name, COUNT(DISTINCT p.ID) as count
@@ -49,7 +50,7 @@ function get_filter_data_for_template() {
 		GROUP BY t.slug, t.name
 		ORDER BY t.name
 	";
-	
+
 	$property_types_results = $wpdb->get_results($property_types_query);
 	foreach ($property_types_results as $type) {
 		$data['property_types'][] = array(
@@ -58,7 +59,7 @@ function get_filter_data_for_template() {
 			'count' => $type->count,
 		);
 	}
-	
+
 	// Получаем опции комнатности
 	$rooms_query = "
 		SELECT pm.meta_value, COUNT(DISTINCT p.ID) as count
@@ -77,19 +78,19 @@ function get_filter_data_for_template() {
 				ELSE CAST(pm.meta_value AS UNSIGNED)
 			END
 	";
-	
+
 	$rooms_results = $wpdb->get_results($wpdb->prepare($rooms_query, $current_property_type));
 	foreach ($rooms_results as $room) {
 		$room_value = $room->meta_value;
-		
+
 		// Проверяем строковые значения
-		if ( $room_value === 'studio' || $room_value === '1' ) {
+		if ($room_value === 'studio' || $room_value === '1') {
 			$data['rooms_options'][] = array(
 				'value' => '1',
 				'label' => '1-комнатная',
 				'count' => $room->count,
 			);
-		} elseif ( $room_value === 'free' || $room_value === '0' ) {
+		} elseif ($room_value === 'free' || $room_value === '0') {
 			$data['rooms_options'][] = array(
 				'value' => 'free',
 				'label' => 'Свободная планировка',
@@ -97,7 +98,7 @@ function get_filter_data_for_template() {
 			);
 		} else {
 			// Для числовых значений
-			$room_num = intval( $room_value );
+			$room_num = intval($room_value);
 			$data['rooms_options'][] = array(
 				'value' => $room_num,
 				'label' => $room_num . '-комнатная',
@@ -105,38 +106,23 @@ function get_filter_data_for_template() {
 			);
 		}
 	}
-	
-	// Получаем опции отделки
-	$finishing_query = "
-		SELECT pm.meta_value, COUNT(DISTINCT p.ID) as count
-		FROM {$wpdb->postmeta} pm
-		INNER JOIN {$wpdb->posts} p ON pm.post_id = p.ID
-		WHERE pm.meta_key = 'finishing'
-		AND p.post_type = 'property'
-		AND p.post_status = 'publish'
-		AND pm.meta_value != ''
-		AND EXISTS (SELECT 1 FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id INNER JOIN {$wpdb->terms} t ON tt.term_id = t.term_id WHERE tr.object_id = p.ID AND tt.taxonomy = 'property_type' AND t.slug = %s)
-		GROUP BY pm.meta_value
-		ORDER BY pm.meta_value
-	";
-	
-	$finishing_results = $wpdb->get_results($wpdb->prepare($finishing_query, $current_property_type));
-	$finishing_labels = array(
-		'clean' => 'Чистовая',
-		'euro' => 'Евро',
-		'furnished' => 'Чистовая с мебелью',
-		'standard' => 'Стандарт',
-	);
-	
-	foreach ($finishing_results as $finishing) {
-		$finishing_value = $finishing->meta_value;
+
+	// Получаем опции отделки через универсальную функцию
+	$finishing_types = nedv_get_finishing_types([
+		'property_type_slug' => $current_property_type,
+		'include_count' => true,
+		'output_key' => 'label'
+	]);
+
+	// Преобразуем формат для совместимости с существующим кодом
+	foreach ($finishing_types as $finishing) {
 		$data['finishing_options'][] = array(
-			'value' => $finishing_value,
-			'label' => isset($finishing_labels[$finishing_value]) ? $finishing_labels[$finishing_value] : $finishing_value,
-			'count' => $finishing->count,
+			'value' => $finishing['value'],
+			'label' => $finishing['label'],
+			'count' => $finishing['count'],
 		);
 	}
-	
+
 	// Получаем диапазон площадей
 	$area_range_query = "
 		SELECT 
@@ -151,13 +137,13 @@ function get_filter_data_for_template() {
 		AND CAST(pm.meta_value AS UNSIGNED) > 0
 		AND EXISTS (SELECT 1 FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id INNER JOIN {$wpdb->terms} t ON tt.term_id = t.term_id WHERE tr.object_id = p.ID AND tt.taxonomy = 'property_type' AND t.slug = %s)
 	";
-	
+
 	$area_range_result = $wpdb->get_row($wpdb->prepare($area_range_query, $current_property_type));
 	if ($area_range_result) {
 		$data['area_range']['min'] = $area_range_result->min_area;
 		$data['area_range']['max'] = $area_range_result->max_area;
 	}
-	
+
 	// Получаем диапазон цен
 	$price_range_query = "
 		SELECT 
@@ -172,29 +158,30 @@ function get_filter_data_for_template() {
 		AND CAST(pm.meta_value AS UNSIGNED) > 0
 		AND EXISTS (SELECT 1 FROM {$wpdb->term_relationships} tr INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id INNER JOIN {$wpdb->terms} t ON tt.term_id = t.term_id WHERE tr.object_id = p.ID AND tt.taxonomy = 'property_type' AND t.slug = %s)
 	";
-	
+
 	$price_range_result = $wpdb->get_row($wpdb->prepare($price_range_query, $current_property_type));
 	if ($price_range_result) {
 		$data['price_range']['min'] = $price_range_result->min_price;
 		$data['price_range']['max'] = $price_range_result->max_price;
 	}
-	
+
 	return $data;
 }
 
 // Функция для генерации кастомного селекта
-function generate_custom_select($name, $id, $options, $default_value = '', $placeholder = 'Выберите...') {
+function generate_custom_select($name, $id, $options, $default_value = '', $placeholder = 'Выберите...')
+{
 	// Отладочная информация
 	if (WP_DEBUG) {
 		echo "<!-- DEBUG: generate_custom_select($name, $id, default_value: $default_value, options count: " . count($options) . ") -->";
 	}
-	
+
 	$html = '<div class="custom-select-wrapper">';
-	
+
 	// Обычный select
 	$html .= '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '">';
 	$html .= '<option value="">' . esc_html($placeholder) . '</option>';
-	
+
 	$selected_option = '';
 	foreach ($options as $option) {
 		$selected = ($option['value'] === $default_value) ? ' selected' : '';
@@ -204,30 +191,31 @@ function generate_custom_select($name, $id, $options, $default_value = '', $plac
 		$html .= '<option value="' . esc_attr($option['value']) . '"' . $selected . '>' . esc_html($option['label']) . '</option>';
 	}
 	$html .= '</select>';
-	
+
 	// Кастомный select
 	$html .= '<div class="custom-select">';
 	$html .= '<div class="custom-select__trigger">' . esc_html($selected_option ?: $placeholder) . '</div>';
 	$html .= '<div class="custom-options">';
 	$html .= '<div class="custom-option' . ($default_value === '' ? ' selected' : '') . '" data-value="">' . esc_html($placeholder) . '</div>';
-	
+
 	foreach ($options as $option) {
 		$selected_class = ($option['value'] === $default_value) ? ' selected' : '';
 		$html .= '<div class="custom-option' . $selected_class . '" data-value="' . esc_attr($option['value']) . '">' . esc_html($option['label']) . '</div>';
 	}
-	
+
 	$html .= '</div>';
 	$html .= '</div>';
 	$html .= '</div>';
-	
+
 	return $html;
 }
 
 // Функция для склонения слова "предложений"
-function get_property_declension($count) {
+function get_property_declension($count)
+{
 	$last_digit = $count % 10;
 	$last_two_digits = $count % 100;
-	
+
 	if ($last_two_digits >= 11 && $last_two_digits <= 19) {
 		return 'предложений';
 	} elseif ($last_digit === 1) {
@@ -244,16 +232,20 @@ $current_term = get_queried_object();
 $current_feature = null;
 
 // Определяем, что это за страница
-if ( is_tax( 'property_feature' ) && get_query_var( 'template' ) === 'kvartiry' ) {
+if (is_tax('property_feature') && get_query_var('template') === 'kvartiry') {
 	$current_feature = $current_term;
 	$page_title = $current_feature->name;
-	$page_subtitle = sprintf( __( 'В каталоге %s объектов с характеристикой "%s".', 'nedv' ), '', $current_feature->name );
-} elseif ( is_tax( 'property_type' ) ) {
+	// Оставляем %s для замены позже, заменяем только название характеристики
+	$page_subtitle = str_replace('%s', '%s', __('В каталоге %s объектов с характеристикой "%s".', 'nedv'));
+	$page_subtitle = str_replace('"%s"', '"' . esc_html($current_feature->name) . '"', $page_subtitle);
+} elseif (is_tax('property_type')) {
 	$page_title = $current_term->name;
-	$page_subtitle = sprintf( __( 'В каталоге более %s объектов премиум класса.', 'nedv' ), '' );
+	// Оставляем %s для замены позже
+	$page_subtitle = __('В каталоге более %s объектов премиум класса.', 'nedv');
 } else {
-	$page_title = __( 'Квартиры', 'nedv' );
-	$page_subtitle = __( 'В каталоге более объектов премиум класса.', 'nedv' );
+	$page_title = __('Квартиры', 'nedv');
+	// Оставляем %s для замены позже
+	$page_subtitle = __('В каталоге более %s объектов премиум класса.', 'nedv');
 }
 
 $url_params = array(
@@ -270,13 +262,13 @@ $url_params = array(
 
 // Устанавливаем тип недвижимости по умолчанию из текущего термина
 if (empty($url_params['property_type']) && $current_term && isset($current_term->slug)) {
-	if ( is_tax( 'property_type' ) ) {
+	if (is_tax('property_type')) {
 		$url_params['property_type'] = $current_term->slug;
 	}
 }
 
 // Если это страница характеристики, добавляем её в фильтры
-if ( $current_feature ) {
+if ($current_feature) {
 	$url_params['features'][] = $current_feature->slug;
 }
 
@@ -300,10 +292,95 @@ if (empty($url_params['price_to']) && isset($filter_data['price_range']['max']))
 	$url_params['price_to'] = $filter_data['price_range']['max'];
 }
 
+// Вычисляем количество объектов с учетом всех фильтров из URL
+$count_args = array(
+	'post_type' => 'property',
+	'post_status' => 'publish',
+	'posts_per_page' => -1,
+	'tax_query' => array(),
+	'meta_query' => array(),
+);
+
+// Добавляем фильтр по типу недвижимости (включая дочерние термины)
+if (!empty($url_params['property_type'])) {
+	$term = get_term_by('slug', $url_params['property_type'], 'property_type');
+	if ($term && !is_wp_error($term)) {
+		$term_ids = array($term->term_id);
+		$child_terms = get_term_children($term->term_id, 'property_type');
+		if (!is_wp_error($child_terms) && !empty($child_terms)) {
+			$term_ids = array_merge($term_ids, $child_terms);
+		}
+		$count_args['tax_query'][] = array(
+			'taxonomy' => 'property_type',
+			'field' => 'term_id',
+			'terms' => $term_ids,
+		);
+	} else {
+		$count_args['tax_query'][] = array(
+			'taxonomy' => 'property_type',
+			'field' => 'slug',
+			'terms' => $url_params['property_type'],
+		);
+	}
+}
+
+// Добавляем фильтр по характеристикам
+if (!empty($url_params['features']) && is_array($url_params['features'])) {
+	$count_args['tax_query'][] = array(
+		'taxonomy' => 'property_feature',
+		'field' => 'slug',
+		'terms' => $url_params['features'],
+	);
+}
+
+// Добавляем фильтр по комнатам
+if (!empty($url_params['rooms'])) {
+	$rooms = $url_params['rooms'];
+	if ($rooms === 'studio') {
+		$count_args['meta_query'][] = array(
+			'key' => 'rooms',
+			'value' => array('1', 'studio'),
+			'compare' => 'IN',
+		);
+	} elseif ($rooms === 'free') {
+		$count_args['meta_query'][] = array(
+			'key' => 'rooms',
+			'value' => array('0', 'free'),
+			'compare' => 'IN',
+		);
+	} else {
+		$count_args['meta_query'][] = array(
+			'key' => 'rooms',
+			'value' => $rooms,
+			'compare' => '=',
+		);
+	}
+}
+
+// Если есть несколько tax_query, добавляем relation
+if (count($count_args['tax_query']) > 1) {
+	$count_args['tax_query']['relation'] = 'AND';
+}
+
+// Если есть несколько meta_query, добавляем relation
+if (count($count_args['meta_query']) > 1) {
+	$count_args['meta_query']['relation'] = 'AND';
+}
+
+$count_query = new WP_Query($count_args);
+$total_properties = $count_query->found_posts;
+wp_reset_postdata();
+
+// Убеждаемся, что переменная определена
+if (!isset($total_properties) || $total_properties === false) {
+	$total_properties = 0;
+}
+
 // Отладочная информация
 if (WP_DEBUG) {
 	echo "<!-- DEBUG: Current property type: " . $current_property_type . " -->";
 	echo "<!-- DEBUG: URL params (after defaults): " . print_r($url_params, true) . " -->";
+	echo "<!-- DEBUG: Total properties: " . $total_properties . " -->";
 	echo "<!-- DEBUG: Area range: min=" . (isset($filter_data['area_range']['min']) ? $filter_data['area_range']['min'] : 'N/A') . ", max=" . (isset($filter_data['area_range']['max']) ? $filter_data['area_range']['max'] : 'N/A') . " -->";
 	echo "<!-- DEBUG: Price range: min=" . (isset($filter_data['price_range']['min']) ? $filter_data['price_range']['min'] : 'N/A') . ", max=" . (isset($filter_data['price_range']['max']) ? $filter_data['price_range']['max'] : 'N/A') . " -->";
 }
@@ -312,72 +389,106 @@ if (WP_DEBUG) {
 <div class="breadcrumb-block">
 	<div class="container">
 		<ul class="breadcrumb unstyled">
-			<li class="breadcrumb-item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Главная', 'nedv' ); ?></a></li>
-			<li class="breadcrumb-item"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Городская недвижимость', 'nedv' ); ?></a></li>
+			<li class="breadcrumb-item"><a
+					href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Главная', 'nedv'); ?></a></li>
+			<li class="breadcrumb-item"><a
+					href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Городская недвижимость', 'nedv'); ?></a>
+			</li>
 			<li class="breadcrumb-item active" aria-current="page"><?php single_term_title(); ?></li>
 		</ul>
 	</div>
 </div>
 
 <main>
-	<section class="apartments-page">
+	<section class="apartments-page kkk">
 		<div class="container">
 			<div class="column-block">
 				<div class="content">
-					<h1 class="title"><?php echo esc_html( $page_title ); ?></h1>
-					<p class="subtitle"><?php echo str_replace( '%s', '<span>' . $total_properties . '</span>', $page_subtitle ); ?></p>
+					<h1 class="title"><?php echo esc_html($page_title); ?></h1>
+					<p class="subtitle">
+						<?php
+						// Убеждаемся, что переменная определена
+						$display_total = isset($total_properties) ? $total_properties : 0;
+						$formatted_total = number_format($display_total, 0, '', ' ');
+
+						// Если в $page_subtitle есть %s, заменяем его, иначе просто добавляем число
+						if (strpos($page_subtitle, '%s') !== false) {
+							echo str_replace('%s', '<span class="subtitle-count">' . $formatted_total . '</span>', $page_subtitle);
+						} else {
+							// Если плейсхолдера нет, формируем текст вручную
+							echo 'В каталоге более <span class="subtitle-count">' . $formatted_total . '</span> объектов премиум класса.';
+						}
+						?>
+					</p>
 				</div>
-				
+
+				<?php
+				// ВРЕМЕННО ОТКЛЮЧЕНО: Старый функционал фильтра
+				/*
 				<form class="filters property-filters" action="" method="">
 					<!-- Скрытые поля для передачи URL параметров в JavaScript -->
-					<input type="hidden" id="default_property_type" value="<?php echo esc_attr($url_params['property_type']); ?>">
+					<input type="hidden" id="default_property_type"
+						value="<?php echo esc_attr($url_params['property_type']); ?>">
 					<input type="hidden" id="default_rooms" value="<?php echo esc_attr($url_params['rooms']); ?>">
-					<input type="hidden" id="default_area_from" value="<?php echo esc_attr($url_params['area_from']); ?>">
+					<input type="hidden" id="default_area_from"
+						value="<?php echo esc_attr($url_params['area_from']); ?>">
 					<input type="hidden" id="default_area_to" value="<?php echo esc_attr($url_params['area_to']); ?>">
-					<input type="hidden" id="default_price_from" value="<?php echo esc_attr($url_params['price_from']); ?>">
+					<input type="hidden" id="default_price_from"
+						value="<?php echo esc_attr($url_params['price_from']); ?>">
 					<input type="hidden" id="default_price_to" value="<?php echo esc_attr($url_params['price_to']); ?>">
-					<input type="hidden" id="default_finishing" value="<?php echo esc_attr($url_params['finishing']); ?>">
+					<input type="hidden" id="default_finishing"
+						value="<?php echo esc_attr($url_params['finishing']); ?>">
 					<input type="hidden" id="default_search" value="<?php echo esc_attr($url_params['search']); ?>">
-					
+
 					<div class="filter-blk filter1">
-						<?php if (WP_DEBUG) echo "<!-- DEBUG: property_type select with " . count($filter_data['property_types']) . " options, default: " . $url_params['property_type'] . " -->"; ?>
+						<?php if (WP_DEBUG)
+							echo "<!-- DEBUG: property_type select with " . count($filter_data['property_types']) . " options, default: " . $url_params['property_type'] . " -->"; ?>
 						<?php echo generate_custom_select('property_type', 'property_type', $filter_data['property_types'], $url_params['property_type'], 'Выберите...'); ?>
 					</div>
 					<div class="filter-blk filter2">
-						<?php if (WP_DEBUG) echo "<!-- DEBUG: rooms select with " . count($filter_data['rooms_options']) . " options, default: " . $url_params['rooms'] . " -->"; ?>
+						<?php if (WP_DEBUG)
+							echo "<!-- DEBUG: rooms select with " . count($filter_data['rooms_options']) . " options, default: " . $url_params['rooms'] . " -->"; ?>
 						<?php echo generate_custom_select('rooms', 'rooms', $filter_data['rooms_options'], $url_params['rooms'], 'Выберите...'); ?>
 					</div>
 					<div class="filter-blk filter3 filter-form">
-						<span><?php esc_html_e( 'Площадь, м²', 'nedv' ); ?></span>
-						<span><?php esc_html_e( 'от', 'nedv' ); ?></span> 
-						<input type="text" name="area_from" placeholder="0" value="<?php echo esc_attr($url_params['area_from']); ?>">
-						<span><?php esc_html_e( 'до', 'nedv' ); ?></span>
-						<input type="text" name="area_to" placeholder="0" value="<?php echo esc_attr($url_params['area_to']); ?>">
-						<span><?php esc_html_e( 'м²', 'nedv' ); ?></span>
+						<span><?php esc_html_e('Площадь, м²', 'nedv'); ?></span>
+						<span><?php esc_html_e('от', 'nedv'); ?></span>
+						<input type="text" name="area_from" placeholder="0"
+							value="<?php echo esc_attr($url_params['area_from']); ?>">
+						<span><?php esc_html_e('до', 'nedv'); ?></span>
+						<input type="text" name="area_to" placeholder="0"
+							value="<?php echo esc_attr($url_params['area_to']); ?>">
+						<span><?php esc_html_e('м²', 'nedv'); ?></span>
 					</div>
 					<div class="filter-blk filter4">
-						<?php if (WP_DEBUG) echo "<!-- DEBUG: finishing select with " . count($filter_data['finishing_options']) . " options, default: " . $url_params['finishing'] . " -->"; ?>
+						<?php if (WP_DEBUG)
+							echo "<!-- DEBUG: finishing select with " . count($filter_data['finishing_options']) . " options, default: " . $url_params['finishing'] . " -->"; ?>
 						<?php echo generate_custom_select('finishing', 'finishing', $filter_data['finishing_options'], $url_params['finishing'], 'Выберите...'); ?>
 					</div>
 					<div class="filter-blk filter5 filter-form">
-						<span><?php esc_html_e( 'Цена', 'nedv' ); ?></span>
-						<span><?php esc_html_e( 'от', 'nedv' ); ?></span> 
-						<input type="text" name="price_from" placeholder="0" value="<?php echo esc_attr($url_params['price_from'] ? number_format($url_params['price_from'], 0, '', ' ') : ''); ?>">
-						<span><?php esc_html_e( 'до', 'nedv' ); ?></span>
-						<input type="text" name="price_to" placeholder="0" value="<?php echo esc_attr($url_params['price_to'] ? number_format($url_params['price_to'], 0, '', ' ') : ''); ?>">
+						<span><?php esc_html_e('Цена', 'nedv'); ?></span>
+						<span><?php esc_html_e('от', 'nedv'); ?></span>
+						<input type="text" name="price_from" placeholder="0"
+							value="<?php echo esc_attr($url_params['price_from'] ? number_format($url_params['price_from'], 0, '', ' ') : ''); ?>">
+						<span><?php esc_html_e('до', 'nedv'); ?></span>
+						<input type="text" name="price_to" placeholder="0"
+							value="<?php echo esc_attr($url_params['price_to'] ? number_format($url_params['price_to'], 0, '', ' ') : ''); ?>">
 						<span>₽</span>
 					</div>
 					<div class="filter-blk filter6">
 						<div class="search">
-							<input type="text" name="search" placeholder="<?php esc_attr_e( 'Адрес, ЖК или ID', 'nedv' ); ?>" value="<?php echo esc_attr($url_params['search']); ?>">
+							<input type="text" name="search"
+								placeholder="<?php esc_attr_e('Адрес, ЖК или ID', 'nedv'); ?>"
+								value="<?php echo esc_attr($url_params['search']); ?>">
 							<button type="submit" class="btn"></button>
 						</div>
 					</div>
 					<div class="filter-more">
-						<span class="filtr-more-btn"><?php esc_html_e( 'Еще фильтры', 'nedv' ); ?></span>
-						<a href="#" class="filtr-view"><?php esc_html_e( 'Смотреть на карте', 'nedv' ); ?></a>
-						<button type="reset" class="btn filtr-btn-reset"><?php esc_html_e( 'Сбросить фильтры', 'nedv' ); ?></button>
-						<?php 
+						<span class="filtr-more-btn"><?php esc_html_e('Еще фильтры', 'nedv'); ?></span>
+						<a href="#" class="filtr-view"><?php esc_html_e('Смотреть на карте', 'nedv'); ?></a>
+						<button type="reset"
+							class="btn filtr-btn-reset"><?php esc_html_e('Сбросить фильтры', 'nedv'); ?></button>
+						<?php
 						// Получаем количество объектов с учетом всех фильтров
 						$count_args = array(
 							'post_type' => 'property',
@@ -386,243 +497,173 @@ if (WP_DEBUG) {
 							'tax_query' => array(),
 							'meta_query' => array(),
 						);
-						
+
 						// Добавляем фильтр по типу недвижимости
-						if ( ! empty( $url_params['property_type'] ) ) {
+						if (!empty($url_params['property_type'])) {
 							$count_args['tax_query'][] = array(
 								'taxonomy' => 'property_type',
-								'field'    => 'slug',
-								'terms'    => $url_params['property_type'],
+								'field' => 'slug',
+								'terms' => $url_params['property_type'],
 							);
 						}
-						
+
 						// Добавляем фильтр по характеристикам
-						if ( ! empty( $url_params['features'] ) ) {
+						if (!empty($url_params['features'])) {
 							$count_args['tax_query'][] = array(
 								'taxonomy' => 'property_feature',
-								'field'    => 'slug',
-								'terms'    => $url_params['features'],
+								'field' => 'slug',
+								'terms' => $url_params['features'],
 							);
 						}
-						
+
 						// Добавляем фильтр по комнатам
-						if ( ! empty( $url_params['rooms'] ) ) {
+						if (!empty($url_params['rooms'])) {
 							$rooms = $url_params['rooms'];
-							if ( $rooms === 'studio' ) {
+							if ($rooms === 'studio') {
 								$count_args['meta_query'][] = array(
-									'key'     => 'bedrooms',
-									'value'   => '1',
+									'key' => 'rooms',
+									'value' => '1',
 									'compare' => '=',
 								);
-							} elseif ( $rooms === 'free' ) {
+							} elseif ($rooms === 'free') {
 								$count_args['meta_query'][] = array(
-									'key'     => 'bedrooms',
-									'value'   => '0',
+									'key' => 'rooms',
+									'value' => '0',
 									'compare' => '=',
 								);
 							} else {
 								$count_args['meta_query'][] = array(
-									'key'     => 'bedrooms',
-									'value'   => $rooms,
+									'key' => 'rooms',
+									'value' => $rooms,
 									'compare' => '=',
 								);
 							}
 						}
-						
+
 						// Если есть несколько tax_query, добавляем relation
-						if ( count( $count_args['tax_query'] ) > 1 ) {
+						if (count($count_args['tax_query']) > 1) {
 							$count_args['tax_query']['relation'] = 'AND';
 						}
-						
+
 						// Если есть несколько meta_query, добавляем relation
-						if ( count( $count_args['meta_query'] ) > 1 ) {
+						if (count($count_args['meta_query']) > 1) {
 							$count_args['meta_query']['relation'] = 'AND';
 						}
-						
-						$count_query = new WP_Query( $count_args );
+
+						$count_query = new WP_Query($count_args);
 						$total_properties = $count_query->found_posts;
 						wp_reset_postdata();
-						
+
 						$declension = get_property_declension($total_properties);
 						?>
-						<button class="btn btn-blue filtr-btn-view"><?php esc_html_e( 'Показать', 'nedv' ); ?> <?php echo $total_properties; ?> <?php echo $declension; ?></button>
+						<button class="btn btn-blue filtr-btn-view"><?php esc_html_e('Показать', 'nedv'); ?>
+							<?php echo $total_properties; ?> <?php echo $declension; ?></button>
 					</div>
 				</form>
-				
+				*/
+
+				// Подключаем фильтр для квартир (только gorodskaya-nedvizhimost)
+				get_template_part('template-nedv/filters/kvartiry-filter/kvartiry-filter');
+				?>
+
 				<div class="offer-list">
 					<ul class="unstyled">
-						<?php 
-						// Получаем текущий тип недвижимости
-						$current_property_type = '';
-						if ( $current_term && isset($current_term->slug) ) {
-							$current_property_type = $current_term->slug;
+						<?php
+						// Используем уже определенный тип недвижимости (из строки 275)
+						// Если он пустой, используем fallback на 'kvartiry'
+						if (empty($current_property_type)) {
+							$current_property_type = 'kvartiry';
 						}
-						
+
 						// Получаем характеристики с подсчетом
-						$features = nedv_get_property_features_with_count( $current_property_type );
-						
+						$features = nedv_get_property_features_with_count($current_property_type);
+						if (!is_array($features)) {
+							$features = array();
+						}
+
 						// Получаем комнаты с подсчетом
-						$rooms = nedv_get_rooms_with_count( $current_property_type );
-						
+						$rooms = nedv_get_rooms_with_count($current_property_type);
+						if (!is_array($rooms)) {
+							$rooms = array();
+						}
+
 						// Объединяем характеристики и комнаты
-						$all_offers = array_merge( $features, $rooms );
-						
+						$all_offers = array_merge($features, $rooms);
 						// Сортируем по количеству объектов (по убыванию)
-						usort( $all_offers, function($a, $b) {
+						usort($all_offers, function ($a, $b) {
 							return $b['count'] - $a['count'];
 						});
-						
+
 						// Ограничиваем количество показываемых предложений
-						$all_offers = array_slice( $all_offers, 0, 6 );
-						
-						foreach ( $all_offers as $offer ) : ?>
-							<li>
-								<a href="/harakteristiki/<?php echo $offer['slug']; ?>/">
-									<?php echo esc_html( $offer['name'] ); ?>
-								</a> 
-								<span><?php echo number_format( $offer['count'], 0, ',', ' ' ); ?></span>
-							</li>
-						<?php endforeach; ?>
+						$all_offers = array_slice($all_offers, 0, 6);
+
+						foreach ($all_offers as $offer):
+							$offer_url = isset($offer['url']) ? $offer['url'] : '#';
+							$offer_name = esc_html($offer['name']);
+							$offer_count = number_format($offer['count'], 0, '', ' ');
+							?>
+							<li><a href="<?php echo esc_url($offer_url); ?>"><?php echo $offer_name; ?></a>
+								<span><?php echo $offer_count; ?></span>
+							</li><?php endforeach; ?>
 					</ul>
-					<button class="toggle-offers-btn"><img src="<?php echo esc_url( get_template_directory_uri() . '/template-nedv/assets/img/icon-select2.svg' ); ?>" alt=""></button>
+					<button class="toggle-offers-btn"><img
+							src="<?php echo esc_url(get_template_directory_uri() . '/template-nedv/assets/img/icon-select2.svg'); ?>"
+							alt=""></button>
 				</div>
-				
+
 				<div class="filters flex apartment-filters">
 					<div class="filter-item">
-						<span><?php esc_html_e( 'Найдено предложений:', 'nedv' ); ?></span>
+						<span><?php esc_html_e('Найдено предложений:', 'nedv'); ?></span>
 						<span class="count"><?php echo $total_properties; ?></span>
 					</div>
 					<div class="filter-btn-group">
-						<button class="filter-btn filter-btn-table icon1 active"><?php esc_html_e( 'Плиткой', 'nedv' ); ?></button>
-						<button class="filter-btn filter-btn-list icon2"><?php esc_html_e( 'Списком', 'nedv' ); ?></button>
-						<button class="filter-btn icon3"><?php esc_html_e( 'Показать на карте', 'nedv' ); ?></button>
+						<button
+							class="filter-btn filter-btn-table icon1 active"><?php esc_html_e('Плиткой', 'nedv'); ?></button>
+						<button
+							class="filter-btn filter-btn-list icon2"><?php esc_html_e('Списком', 'nedv'); ?></button>
+						<button class="filter-btn icon3"><?php esc_html_e('Показать на карте', 'nedv'); ?></button>
 					</div>
 					<div class="sort-dropdown flex">
-						<span><?php esc_html_e( 'Сортировать по:', 'nedv' ); ?></span>
+						<span><?php esc_html_e('Сортировать по:', 'nedv'); ?></span>
 						<select name="sorting" id="sorting">
-							<option value="default"><?php esc_html_e( 'Умолчанию', 'nedv' ); ?></option>
-							<option value="price_asc"><?php esc_html_e( 'По цене (сначала дешевле)', 'nedv' ); ?></option>
-							<option value="price_desc"><?php esc_html_e( 'По цене (сначала дороже)', 'nedv' ); ?></option>
-							<option value="area"><?php esc_html_e( 'По общей площади', 'nedv' ); ?></option>
-							<option value="newest"><?php esc_html_e( 'Сначала новые', 'nedv' ); ?></option>
-							<option value="oldest"><?php esc_html_e( 'Сначала старые', 'nedv' ); ?></option>
+							<option value="default"><?php esc_html_e('Умолчанию', 'nedv'); ?></option>
+							<option value="price_asc"><?php esc_html_e('По цене (сначала дешевле)', 'nedv'); ?>
+							</option>
+							<option value="price_desc"><?php esc_html_e('По цене (сначала дороже)', 'nedv'); ?>
+							</option>
+							<option value="area"><?php esc_html_e('По общей площади', 'nedv'); ?></option>
+							<option value="newest"><?php esc_html_e('Сначала новые', 'nedv'); ?></option>
+							<option value="oldest"><?php esc_html_e('Сначала старые', 'nedv'); ?></option>
 						</select>
 					</div>
 				</div>
-				
+
 				<div class="offers-row offers-table apartment-row">
-					<?php if ( have_posts() ) : ?>
-						<?php while ( have_posts() ) : the_post(); ?>
-							<div class="offer-item">
-								<a href="<?php the_permalink(); ?>">
-									<div class="offer-image">
-										<?php if ( has_post_thumbnail() ) : ?>
-											<div class="swiper offerSwiper">
-												<div class="swiper-wrapper">
-													<div class="swiper-slide">
-														<?php the_post_thumbnail( 'large' ); ?>
-													</div>
-													<?php 
-													$gallery = get_field( 'gallery' );
-													if ( $gallery ) :
-														foreach ( $gallery as $image ) : ?>
-															<div class="swiper-slide">
-																<img src="<?php echo esc_url( $image['sizes']['large'] ); ?>" alt="<?php echo esc_attr( $image['alt'] ); ?>">
-															</div>
-														<?php endforeach;
-													endif; ?>
-												</div>
-												<div class="swiper-btn">
-													<div class="swiper-button-prev"></div>
-													<div class="swiper-button-next"></div>
-												</div>
-												<div class="swiper-pagination"></div>
-											</div>
-										<?php endif; ?>
-										
-										<div class="offer-info flex">
-											<span class="offer-id">ID <?php the_ID(); ?></span>
-											<span class="favorite-btn"></span>
-										</div>
-									</div>
-								</a>
-								
-								<div class="offer-content">
-									<div class="offer-title">
-										<a href="<?php the_permalink(); ?>">
-											<span>
-												<?php 
-												$bedrooms = get_field( 'bedrooms' );
-												$area = get_field( 'area' );
-												$floor = get_field( 'floor' );
-												if ( $bedrooms ) echo $bedrooms . '-комн. ';
-												esc_html_e( 'квартира', 'nedv' );
-												if ( $area ) echo ', ' . $area . ' м²';
-												if ( $floor ) echo ', ' . $floor . ' этаж';
-												?>
-											</span>
-										</a>
-										<p><?php the_excerpt(); ?></p>
-										<ul class="offer-tag unstyled">
-											<li class="action"><?php esc_html_e( 'Акция', 'nedv' ); ?></li>
-											<li><?php esc_html_e( 'С отделкой', 'nedv' ); ?></li>
-											<li><?php esc_html_e( 'С мебелью', 'nedv' ); ?></li>
-										</ul>
-									</div>
-									
-									<div class="offer-developer">
-										<ul class="offer-features unstyled">
-											<li class="feature building"><?php esc_html_e( 'ЖК', 'nedv' ); ?> «<?php the_title(); ?>»</li>
-											<li class="feature delivery"><?php esc_html_e( 'Сдача корпуса 4 кв. 2025', 'nedv' ); ?></li>
-											<li class="feature metro"><?php esc_html_e( 'Маяковская - 10 мин пешком', 'nedv' ); ?></li>
-											<li class="feature place"><?php echo get_field( 'address' ) ?: esc_html_e( 'Москва', 'nedv' ); ?></li>
-										</ul>
-										<a href="#" class="offer-developer-block">
-											<p><?php esc_html_e( 'Застройщик', 'nedv' ); ?> <span><?php esc_html_e( 'VESNA', 'nedv' ); ?></span></p>
-											<img src="<?php echo esc_url( get_template_directory_uri() . '/template-nedv/assets/img/developer1.svg' ); ?>" alt="VESNA">
-										</a>
-									</div>
-									
-									<div class="offer-price flex">
-										<div class="price-block">
-											<?php 
-											$price = get_field( 'price' );
-											if ( $price ) : ?>
-												<span class="old-price"><?php echo number_format( $price * 1.2, 0, ',', ' ' ); ?> ₽</span>
-												<span class="current-price"><?php echo number_format( $price, 0, ',', ' ' ); ?> ₽ <span class="analysis"></span></span>
-												<span class="price-meter"><?php echo number_format( $price / ( $area ?: 1 ), 0, ',', ' ' ); ?> ₽/м²</span>
-											<?php endif; ?>
-										</div>
-										<div class="offer-btn">
-											<a href="tel:+76776008808" class="btn btn-outline-green">+7 (677) 600-88-08</a>
-											<button class="btn btn-green btn-modal" data-modal="#modal1" data-title="<?php esc_attr_e( 'Назначить просмотр', 'nedv' ); ?>"><?php esc_html_e( 'Назначить просмотр', 'nedv' ); ?></button>
-											<a href="<?php the_permalink(); ?>" class="btn btn-outline-blue"><?php esc_html_e( 'Подробнее', 'nedv' ); ?></a>
-										</div>
-									</div>
-									
-									<div class="offer-descrition">
-										<p><?php the_excerpt(); ?></p>
-									</div>
-								</div>
-							</div>
-						<?php endwhile; ?>
-					<?php else : ?>
+					<?php if (have_posts()): ?>
+						<?php
+						$offer_index = 0;
+						while (have_posts()):
+							the_post();
+							echo nedv_render_property_card(get_the_ID(), $offer_index);
+							$offer_index++;
+						endwhile; ?>
+					<?php else: ?>
 						<div class="no-content">
-							<h2><?php esc_html_e( 'Квартиры не найдены', 'nedv' ); ?></h2>
-							<p><?php esc_html_e( 'В данном разделе пока нет квартир.', 'nedv' ); ?></p>
+							<h2><?php esc_html_e('Квартиры не найдены', 'nedv'); ?></h2>
+							<p><?php esc_html_e('В данном разделе пока нет квартир.', 'nedv'); ?></p>
 						</div>
 					<?php endif; ?>
 				</div>
-				
+
 				<!-- Кнопка "Показать еще" -->
 				<div class="all load-more" style="display: none;">
 					<button class="btn btn-outline-blue load-more-btn">Показать еще</button>
 				</div>
-				
+
 			</div>
 		</div>
 	</section>
-	
+
 	<?php
 	// Подключаем повторяющиеся блоки
 	include get_template_directory() . '/template-nedv/blocks/consultation.php';
@@ -630,12 +671,6 @@ if (WP_DEBUG) {
 	include get_template_directory() . '/template-nedv/blocks/modals.php';
 	?>
 </main>
-
-<script>
-// Отладочная информация
-console.log('Скрипт kvartiry.php загружен');
-console.log('nedv_ajax объект:', typeof nedv_ajax !== 'undefined' ? nedv_ajax : 'не найден');
-</script>
 
 <?php
 get_footer();

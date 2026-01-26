@@ -1,0 +1,119 @@
+/* Стили для множественного выбора с тегами */
+.custom-select-multiple .custom-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.custom-select-multiple .custom-selected-tag {
+  display: inline-flex;
+  align-items: center;
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+  border-radius: 16px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #1976d2;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.custom-select-multiple .custom-selected-tag:hover {
+  background-color: #bbdefb;
+  border-color: #64b5f6;
+}
+
+.custom-select-multiple .custom-selected-tag .tag-text {
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+.custom-select-multiple .custom-selected-tag .tag-remove {
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  color: #1976d2;
+  font-weight: bold;
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+.custom-select-multiple .custom-selected-tag .tag-remove:hover {
+  color: #fff;
+  background-color: #f44336;
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Когда есть выбранные элементы, скрываем триггер */
+.custom-select-multiple
+  .custom-select__trigger:has(+ .custom-selected-tags:not(:empty)) {
+  display: none;
+}
+
+/* Альтернативный способ для браузеров без поддержки :has() */
+.custom-select-multiple
+  .custom-selected-tags:not(:empty)
+  ~ .custom-select__trigger {
+  display: none;
+}
+
+/* Стили для выбранных опций в списке */
+.custom-select-multiple .custom-option.selected {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.custom-select-multiple .custom-option.selected::before {
+  content: "✓";
+  margin-right: 8px;
+  color: #1976d2;
+  font-weight: bold;
+}
+
+/* Стили для тегов быстрого поиска */
+.quick-search-tag {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.quick-search-tag:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.quick-search-tag:active,
+.quick-search-tag.active {
+  opacity: 0.6;
+  transform: translateY(0);
+}
+
+.quick-search-tag:focus {
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* Прижимаем offer-price к низу блока */
+.apartment-row .offer-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.apartment-row .offer-price {
+  margin-top: auto !important;
+}

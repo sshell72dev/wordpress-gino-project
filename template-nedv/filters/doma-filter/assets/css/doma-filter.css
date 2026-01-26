@@ -1,0 +1,4 @@
+/* Ensure legacy debug overlay is never visible (could be injected by cached/old JS). */
+#doma-filter-logs {
+  display: none !important;
+}

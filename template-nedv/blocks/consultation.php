@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
                     удобного времени просмотра.</p>
             </div>
             <div class="form-container">
-                <form action="" class="forms needs-validation" data-form-type="consultation">
+                <form action="javascript:void(0);" class="forms needs-validation" data-form-type="consultation">
                     <input type="hidden" name="nedv_form_nonce"
                         value="<?php echo wp_create_nonce('nedv_form_nonce'); ?>">
                     <div class="form-group">

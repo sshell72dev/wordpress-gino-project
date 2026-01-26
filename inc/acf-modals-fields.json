@@ -1,0 +1,69 @@
+[
+    {
+        "key": "group_nedv_modals",
+        "title": "Настройки модальных окон",
+        "fields": [
+            {
+                "key": "field_modals_settings",
+                "label": "Настройки модальных окон",
+                "name": "modals_settings",
+                "type": "group",
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_modal_title",
+                        "label": "Заголовок модального окна",
+                        "name": "modal_title",
+                        "type": "text",
+                        "default_value": "Заказать звонок",
+                        "placeholder": "Заказать звонок"
+                    },
+                    {
+                        "key": "field_modal_description",
+                        "label": "Описание модального окна",
+                        "name": "modal_description",
+                        "type": "textarea",
+                        "default_value": "Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.",
+                        "placeholder": "Описание модального окна",
+                        "rows": 3
+                    },
+                    {
+                        "key": "field_success_title",
+                        "label": "Заголовок успешной отправки",
+                        "name": "success_title",
+                        "type": "text",
+                        "default_value": "Спасибо",
+                        "placeholder": "Спасибо"
+                    },
+                    {
+                        "key": "field_success_message",
+                        "label": "Сообщение об успешной отправке",
+                        "name": "success_message",
+                        "type": "textarea",
+                        "default_value": "Мы получили вашу заявку и ответим Вам в течении 15 минут",
+                        "placeholder": "Сообщение об успешной отправке",
+                        "rows": 2
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки модальных окон для всего сайта",
+        "show_in_rest": false
+    }
+]

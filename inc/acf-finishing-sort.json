@@ -1,0 +1,107 @@
+[
+    {
+        "key": "group_finishing_sort",
+        "title": "Сортировка типов отделки",
+        "fields": [
+            {
+                "key": "field_finishing_sort_order",
+                "label": "Порядок отображения типов отделки",
+                "name": "finishing_sort_order",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Перетащите элементы для изменения порядка. Порядок будет использоваться во всех фильтрах сайта.",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "pagination": 0,
+                "min": 0,
+                "max": 0,
+                "collapsed": "",
+                "button_label": "Добавить тип отделки",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_finishing_sort_value",
+                        "label": "Значение (value)",
+                        "name": "value",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "Выберите тип отделки",
+                        "required": 1,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "all": "С отделкой, Под отделку",
+                            "euro": "Евро",
+                            "standard": "Стандарт",
+                            "clean": "Чистовая",
+                            "furnished": "Чистовая с мебелью",
+                            "clean-furnished": "Чистовая с мебелью",
+                            "pre-clean": "Предчистовая",
+                            "unfinished": "Без отделки",
+                            "mixed": "С отделкой, Под отделку",
+                            "none": "Без отделки"
+                        },
+                        "default_value": false,
+                        "return_format": "value",
+                        "multiple": 0,
+                        "allow_null": 0,
+                        "ui": 1,
+                        "ajax": 0,
+                        "placeholder": "Выберите тип",
+                        "parent_repeater": "field_finishing_sort_order"
+                    },
+                    {
+                        "key": "field_finishing_sort_label",
+                        "label": "Название (для справки)",
+                        "name": "label",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Автоматически заполняется на основе выбранного значения",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "readonly": 1,
+                        "parent_repeater": "field_finishing_sort_order"
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-filters"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройка порядка отображения типов отделки в фильтрах недвижимости",
+        "show_in_rest": 0
+    }
+]

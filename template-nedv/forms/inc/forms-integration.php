@@ -13,36 +13,38 @@ if (!defined('ABSPATH')) {
 /**
  * Обновляем блок консультации для использования новой системы форм
  */
-function nedv_update_consultation_block() {
+function nedv_update_consultation_block()
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     // Создаем форму консультации
     $form_html = nedv_consultation_form();
-    
+
     return $form_html;
 }
 
 /**
  * Обновляем блок модальных окон для использования новой системы форм
  */
-function nedv_update_modals_block() {
+function nedv_update_modals_block()
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     $html = '<!-- Модальное окно 1 -->';
     $html .= '<div id="modal1" class="modal hidden">';
     $html .= '<div class="modal-content sta">';
     $html .= '<span class="close-modal"></span>';
     $html .= '<h2 class="modal-title">Заголовок</h2>';
     $html .= '<p>Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.</p>';
-    
+
     // Используем новую систему форм
     $html .= nedv_callback_form();
-    
+
     $html .= '</div>';
     $html .= '</div>';
-    
+
     $html .= '<!-- Модальное окно - сообщение отправлено -->';
     $html .= '<div id="sent-modal" class="modal hidden">';
     $html .= '<div class="modal-content">';
@@ -51,27 +53,29 @@ function nedv_update_modals_block() {
     $html .= '<p>Мы получили вашу заявку и ответим Вам в течении 15 минут</p>';
     $html .= '</div>';
     $html .= '</div>';
-    
+
     return $html;
 }
 
 /**
  * Функция для создания формы в карточке недвижимости
  */
-function nedv_property_card_form($property_id, $property_title) {
+function nedv_property_card_form($property_id, $property_title)
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     return nedv_property_inquiry_form($property_id, $property_title);
 }
 
 /**
  * Функция для создания формы в шапке сайта
  */
-function nedv_header_callback_form() {
+function nedv_header_callback_form()
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     $fields = array(
         array(
             'type' => 'tel',
@@ -87,10 +91,11 @@ function nedv_header_callback_form() {
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'header-consent'
+            'id' => 'header-consent',
+            'checked' => true
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'header_callback',
         'form_id' => 'header-callback-form',
@@ -103,10 +108,11 @@ function nedv_header_callback_form() {
 /**
  * Функция для создания формы в футере
  */
-function nedv_footer_contact_form() {
+function nedv_footer_contact_form()
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     $fields = array(
         array(
             'type' => 'text',
@@ -143,10 +149,11 @@ function nedv_footer_contact_form() {
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'footer-consent'
+            'id' => 'footer-consent',
+            'checked' => true
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'contact',
         'form_id' => 'footer-contact-form',
@@ -159,10 +166,11 @@ function nedv_footer_contact_form() {
 /**
  * Функция для создания формы подписки на новости
  */
-function nedv_newsletter_form() {
+function nedv_newsletter_form()
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     $fields = array(
         array(
             'type' => 'email',
@@ -177,10 +185,11 @@ function nedv_newsletter_form() {
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'newsletter-consent'
+            'id' => 'newsletter-consent',
+            'checked' => true
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'newsletter',
         'form_id' => 'newsletter-form',
@@ -193,10 +202,11 @@ function nedv_newsletter_form() {
 /**
  * Функция для создания формы бронирования просмотра
  */
-function nedv_viewing_booking_form($property_id, $property_title) {
+function nedv_viewing_booking_form($property_id, $property_title)
+{
     // Подключаем систему форм
     require_once get_template_directory() . '/template-nedv/forms/forms.php';
-    
+
     $fields = array(
         array(
             'type' => 'text',
@@ -257,10 +267,11 @@ function nedv_viewing_booking_form($property_id, $property_title) {
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'booking-consent'
+            'id' => 'booking-consent',
+            'checked' => true
         )
     );
-    
+
     return nedv_create_form(array(
         'form_type' => 'viewing_booking',
         'form_id' => 'viewing-booking-form',

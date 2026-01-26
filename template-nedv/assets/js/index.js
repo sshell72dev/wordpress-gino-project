@@ -198,11 +198,16 @@ var swiper2 = new Swiper(".reviewsSwiper", {
 //слайдер для Экспертов
 var swiper3 = new Swiper(".expertsSwiper", {
   navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
+    nextEl: ".expertsSwiper .swiper-button-next",
+    prevEl: ".expertsSwiper .swiper-button-prev",
   },
   centeredSlides: true,
   loop: true,
+  // Игнорируем клики и свайпы на кнопки модалок внутри слайдов
+  noSwipingSelector: '.btn-modal, .btn, button',
+  noSwipingClass: 'swiper-no-swiping',
+  preventClicks: true,
+  preventClicksPropagation: true,
   breakpoints: {
     1200: {
       slidesPerView: 4,
@@ -219,6 +224,21 @@ var swiper3 = new Swiper(".expertsSwiper", {
     0: {
       slidesPerView: "auto",
       spaceBetween: 10,
+    }
+  },
+  // Обработчик для предотвращения свайпа при клике на кнопки
+  on: {
+    touchStart: function(swiper, event) {
+      if (event.target && (event.target.closest('.btn-modal') || event.target.classList.contains('btn-modal'))) {
+        swiper.allowTouchMove = false;
+        swiper.allowSlideNext = false;
+        swiper.allowSlidePrev = false;
+      }
+    },
+    touchEnd: function(swiper) {
+      swiper.allowTouchMove = true;
+      swiper.allowSlideNext = true;
+      swiper.allowSlidePrev = true;
     }
   }
 });
@@ -932,38 +952,23 @@ function reinitOfferSliders() {
   allOfferSwipers = initOfferSliders();
 }
 
-//анимация чисел в блоке - О компании
+//анимация чисел в блоке - О компании (отключена - сразу показываем финальные значения)
+// Анимация полностью отключена - значения показываются сразу в HTML
+/*
 document.addEventListener('DOMContentLoaded', function() {
-  const animateNumbers = () => {
+  const setNumbers = () => {
       const digitElements = document.querySelectorAll('.numbers-digit');
       digitElements.forEach(element => {
-          element.style.opacity = 1;
-      });
-      digitElements.forEach(element => {
           const target = parseInt(element.getAttribute('data-target'));
-          const duration = 2000;
-          const frameDuration = 1000 / 60;
-          const totalFrames = Math.round(duration / frameDuration);
-          const increment = target / totalFrames;
-          let current = 0;
-          
-          const counter = setInterval(() => {
-              current += increment;
-              
-              if (current > target) {
-                  element.textContent = target;
-                  clearInterval(counter);
-              } else {
-                  element.textContent = Math.floor(current);
-              }
-          }, frameDuration);
+          element.textContent = target;
+          element.style.opacity = 1;
       });
   };
   
   const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
           if (entry.isIntersecting) {
-              animateNumbers();
+              setNumbers();
               observer.disconnect();
           }
       });
@@ -974,14 +979,21 @@ document.addEventListener('DOMContentLoaded', function() {
       observer.observe(plansBlock);
   }
 });
+*/
 
 //скрипт для select
 // Проверяем, что кастомные селекты еще не инициализированы
 if (!window.customSelectsInitialized) {
-  // Находим все select на странице, исключая селекты фильтров
-  const selects = document.querySelectorAll('select:not(#property_type):not(#rooms):not(#finishing)');
+  // Находим все select на странице, исключая селекты фильтров и фильтры застройщика
+  // Исключаем также селекты с префиксом doma- и те, что уже обернуты в custom-select-wrapper
+  const selects = document.querySelectorAll('select:not(#property_type):not(#rooms):not(#finishing):not(.developer-filters select):not([id^="doma-"])');
 
   selects.forEach(select => {
+    // Пропускаем селекты, которые уже обернуты в custom-select-wrapper
+    if (select.parentElement && select.parentElement.classList.contains('custom-select-wrapper')) {
+      return;
+    }
+    
     // Создаем обертку
     const wrapper = document.createElement('div');
     wrapper.classList.add('custom-select-wrapper');
@@ -1089,60 +1101,85 @@ function analyzePriceChange() {
 // Запускаем анализ при загрузке страницы
 document.addEventListener('DOMContentLoaded', analyzePriceChange);
 
-//скрипт для избранного
-// Функция для обновления счетчика в шапке
-function updateFavoritesCounter() {
-  const favoritesLink = document.querySelector('.favorites');
-  const activeFavorites = document.querySelectorAll('.favorite-btn.active');
-  const counter = activeFavorites.length;
+// Скрытие пустых old-price элементов
+function hideEmptyOldPrices() {
+  const oldPriceElements = document.querySelectorAll('.old-price');
   
-  // Удаляем старый счетчик если есть
-  const existingCounter = favoritesLink.querySelector('.favorites-counter');
-  if (existingCounter) {
-      existingCounter.remove();
-  }
-  
-  // Добавляем новый счетчик если есть избранные
-  if (counter > 0) {
-      const counterElement = document.createElement('span');
-      counterElement.className = 'favorites-counter';
-      counterElement.textContent = counter;
-      favoritesLink.appendChild(counterElement);
-  }
+  oldPriceElements.forEach(element => {
+    const text = element.textContent.trim();
+    
+    // Проверяем, если элемент пустой или содержит только "Старая цена:" или "Старая цена:  ₽" или подобное
+    if (!text || 
+        text === 'Старая цена:' || 
+        text === 'Старая цена:  ₽' || 
+        text === 'Старая цена: ₽' ||
+        /^Старая цена:\s*₽?\s*$/.test(text) ||
+        /^₽?\s*$/.test(text)) {
+      element.style.display = 'none';
+    } else {
+      element.style.display = '';
+    }
+  });
 }
 
-// Функция для обработки клика на кнопку избранного
-function handleFavoriteClick(event) {
-  event.preventDefault();
-  
-  // Находим ближайший элемент с классом .favorite-btn
-  // Это работает независимо от того, кликнули ли мы по кнопке или по img внутри
-  const favoriteBtn = event.target.closest('.favorite-btn');
-  
-  if (!favoriteBtn) return; // Если кнопка не найдена, выходим
-  
-  // Переключаем класс active у кнопки
-  favoriteBtn.classList.toggle('active');
-  
-  // Обновляем счетчик
-  updateFavoritesCounter();
-}
+// Запускаем при загрузке страницы
+document.addEventListener('DOMContentLoaded', hideEmptyOldPrices);
 
-// Инициализация при загрузке страницы
-document.addEventListener('DOMContentLoaded', function() {
-  // Добавляем обработчики событий для всех кнопок избранного
-  const favoriteButtons = document.querySelectorAll('.favorite-btn');
-  favoriteButtons.forEach(button => {
-      button.addEventListener('click', handleFavoriteClick);
+// Запускаем после динамической загрузки контента (например, через MutationObserver)
+const observer = new MutationObserver(function(mutations) {
+  let shouldCheck = false;
+  
+  mutations.forEach(function(mutation) {
+    if (mutation.addedNodes.length > 0) {
+      // Проверяем, были ли добавлены элементы с old-price
+      mutation.addedNodes.forEach(function(node) {
+        if (node.nodeType === 1) { // Element node
+          if (node.classList && node.classList.contains('old-price')) {
+            shouldCheck = true;
+          } else if (node.querySelector && node.querySelector('.old-price')) {
+            shouldCheck = true;
+          }
+        }
+      });
+    }
   });
   
-  // Инициализируем счетчик при загрузке
-  updateFavoritesCounter();
+  if (shouldCheck) {
+    setTimeout(hideEmptyOldPrices, 100);
+  }
 });
 
-// Функция для динамически добавляемых карточек
+// Наблюдаем за изменениями в body
+observer.observe(document.body, {
+  childList: true,
+  subtree: true
+});
+
+// Экспортируем функцию для использования в других скриптах
+window.hideEmptyOldPrices = hideEmptyOldPrices;
+
+//скрипт для избранного
+// Код перенесен в отдельный модуль template-nedv/favorite/
+// Оставлены функции для обратной совместимости
+
+// Функции-заглушки для обратной совместимости
+// Реальная логика находится в template-nedv/favorite/assets/js/favorite.js
+function updateFavoritesCounter() {
+  if (typeof NedvFavorite !== 'undefined') {
+    NedvFavorite.updateCounter();
+  }
+}
+
+function handleFavoriteClick(event) {
+  if (typeof NedvFavorite !== 'undefined') {
+    NedvFavorite.handleClick(event);
+  }
+}
+
 function initializeFavoriteButton(button) {
-  button.addEventListener('click', handleFavoriteClick);
+  if (typeof window.initializeFavoriteButton === 'function') {
+    window.initializeFavoriteButton(button);
+  }
 }
 
 //скрпит для спец предложений - показать ещё
@@ -1258,7 +1295,34 @@ function initializeCards() {
   const allCards = offersRow.querySelectorAll('.offer-item');
   const cardsPerPage = getCardsPerPage();
   
-  // Скрываем все карточки
+  // Проверяем, есть ли уже скрытые карточки
+  const hiddenCards = offersRow.querySelectorAll('.offer-item.hidden');
+  const visibleCards = offersRow.querySelectorAll('.offer-item:not(.hidden)');
+  
+  // Если карточек меньше или равно cardsPerPage, показываем все
+  if (allCards.length <= cardsPerPage) {
+      allCards.forEach(card => card.classList.remove('hidden'));
+      updateLoadMoreButton();
+      return;
+  }
+  
+  // Если карточки уже инициализированы (есть скрытые), не трогаем их
+  if (hiddenCards.length > 0) {
+      updateLoadMoreButton();
+      return;
+  }
+  
+  // Если все карточки видны при загрузке (posts_per_page = -1), 
+  // скрываем только те, что больше cardsPerPage, чтобы работала кнопка "Показать еще"
+  if (visibleCards.length === allCards.length && visibleCards.length > cardsPerPage) {
+      for (let i = cardsPerPage; i < visibleCards.length; i++) {
+          visibleCards[i].classList.add('hidden');
+      }
+      updateLoadMoreButton();
+      return;
+  }
+  
+  // Иначе скрываем все и показываем первую порцию (стандартное поведение)
   allCards.forEach(card => card.classList.add('hidden'));
   
   // Показываем первую порцию
@@ -1441,13 +1505,12 @@ function initializeFavoriteButtonsInNewCards() {
   // Перемещаем кнопки в новых карточках согласно текущему виду
   moveFavoriteButtons();
   
-  // Инициализируем обработчики для новых кнопок (если есть функция из исходного кода)
-  if (typeof initializeFavoriteButton === 'function') {
-    const newButtons = document.querySelectorAll('.favorite-btn:not([data-initialized])');
-    newButtons.forEach(button => {
-      initializeFavoriteButton(button);
-      button.setAttribute('data-initialized', 'true');
-    });
+  // Инициализируем модуль избранного для новых карточек
+  if (typeof NedvFavorite !== 'undefined') {
+    NedvFavorite.initializeNewCards();
+  } else if (typeof window.initializeFavoriteButtonsInNewCards === 'function') {
+    // Fallback на глобальную функцию, если модуль еще не загружен
+    window.initializeFavoriteButtonsInNewCards();
   }
 }
 
@@ -2344,15 +2407,36 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-document.addEventListener('DOMContentLoaded', function () {
-  const offerList = document.querySelector('.offer-list');
-  if (!offerList) return;
-  const toggleButton = offerList.querySelector('.offer-list-more');
+// Делегированный обработчик для кнопок "Все характеристики" внутри карточек
+document.addEventListener('click', function (e) {
+  const toggleButton = e.target.closest('.offer-list-more');
   if (!toggleButton) return;
-
-  toggleButton.addEventListener('click', function () {
-    offerList.classList.toggle('expanded');
-  });
+  // Если это страница карточки объекта — переключаемся на вкладку "Характеристики"
+  if (document.body && /(^|\s)single-property(\s|$)/.test(document.body.className)) {
+    const tabsMenu = document.querySelector('.tabsmenu');
+    const tabContent = document.querySelector('.tab-content');
+    if (tabsMenu && tabContent) {
+      const tabs = Array.from(tabsMenu.querySelectorAll('li'));
+      const panes = Array.from(tabContent.children);
+      if (tabs.length >= 3 && panes.length >= 3) {
+        tabs.forEach(t => t.classList.remove('active'));
+        panes.forEach(p => p.classList.remove('active'));
+        tabs[2].classList.add('active');
+        panes[2].classList.add('active');
+        // Скроллим к началу табов для UX
+        const tabsSection = tabsMenu.closest('.tabs');
+        if (tabsSection && typeof window !== 'undefined' && window.scrollTo) {
+          const rect = tabsSection.getBoundingClientRect();
+          const top = window.pageYOffset + rect.top - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+        return;
+      }
+    }
+  }
+  // Иначе поведение по умолчанию: разворачиваем список характеристик внутри карточки
+  const offerList = toggleButton.closest('.offer-list');
+  if (offerList) offerList.classList.toggle('expanded');
 });
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -2500,6 +2584,9 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
+  // ОТКЛЮЧЕНО: Конфликтующий обработчик форм
+  // Теперь используется система форм NedvForms
+  /*
   forms.forEach(function (form) {
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -2525,6 +2612,7 @@ document.addEventListener("DOMContentLoaded", function () {
       form.reset();
     });
   });
+  */
 });
 
 

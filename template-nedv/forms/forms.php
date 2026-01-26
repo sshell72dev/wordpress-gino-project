@@ -34,7 +34,7 @@ function nedv_init_forms()
         'nedv-forms-js',
         get_template_directory_uri() . '/template-nedv/forms/assets/js/forms.js',
         array('jquery'),
-        '1.0.8',
+        '1.1.8',
         true
     );
 }
@@ -65,6 +65,11 @@ function nedv_create_form($args = array())
     // Добавляем скрытые поля
     $html .= '<input type="hidden" name="form_type" value="' . esc_attr($args['form_type']) . '">';
 
+    // Добавляем nonce для безопасности
+    $nonce_name = 'nedv_' . $args['form_type'] . '_nonce';
+    $nonce_action = 'nedv_' . $args['form_type'] . '_form';
+    $html .= wp_nonce_field($nonce_action, $nonce_name, true, false);
+
     // Добавляем поля формы
     foreach ($args['fields'] as $field) {
         $html .= nedv_create_form_field($field);
@@ -93,7 +98,8 @@ function nedv_create_form_field($args = array())
         'required' => false,
         'value' => '',
         'class' => '',
-        'id' => ''
+        'id' => '',
+        'checked' => false
     );
 
     $args = wp_parse_args($args, $defaults);
@@ -153,10 +159,20 @@ function nedv_create_form_field($args = array())
             if ($args['required']) {
                 $html .= ' required';
             }
+            if ($args['checked']) {
+                $html .= ' checked';
+            }
             $html .= '>';
             $html .= '<span class="checkbox-custom"></span>';
             $html .= '<span class="label">' . esc_html($args['label']) . '</span>';
             $html .= '</label>';
+            break;
+
+        case 'hidden':
+            $html .= '<input type="hidden"';
+            $html .= ' name="' . esc_attr($args['name']) . '"';
+            $html .= ' value="' . esc_attr($args['value']) . '"';
+            $html .= '>';
             break;
 
         default: // text, email, tel, etc.
@@ -219,7 +235,8 @@ function nedv_consultation_form()
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'consultation-consent'
+            'id' => 'consultation-consent',
+            'checked' => true
         )
     );
 
@@ -258,7 +275,8 @@ function nedv_callback_form()
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'callback-consent'
+            'id' => 'callback-consent',
+            'checked' => true
         )
     );
 
@@ -268,6 +286,42 @@ function nedv_callback_form()
         'fields' => $fields,
         'submit_text' => 'Заказать звонок'
     ));
+}
+
+/**
+ * Функция для создания формы "Связаться с экспертом"
+ */
+function nedv_expert_form()
+{
+    $form_type = 'expert';
+    $form_id = 'expert-form';
+
+    // Создаем nonce
+    $nonce_name = 'nedv_' . $form_type . '_nonce';
+    $nonce_action = 'nedv_' . $form_type . '_form';
+
+    $html = '<form id="' . esc_attr($form_id) . '" class="forms needs-validation" data-form-type="' . esc_attr($form_type) . '">';
+
+    // Добавляем скрытые поля
+    $html .= '<input type="hidden" name="form_type" value="' . esc_attr($form_type) . '">';
+    $html .= wp_nonce_field($nonce_action, $nonce_name, true, false);
+
+    // Поле телефона и кнопка в одной строке
+    $html .= '<div class="form-group">';
+    $html .= '<input type="tel" class="phone" name="phone" placeholder="Ваш телефон" required>';
+    $html .= '<button type="submit" class="btn btn-green">Заказать звонок</button>';
+    $html .= '</div>';
+
+    // Чекбокс отдельно
+    $html .= '<label class="checks">';
+    $html .= '<input class="checkbox" type="checkbox" name="consent" value="1" required checked>';
+    $html .= '<span class="checkbox-custom"></span>';
+    $html .= '<span class="label">Я даю согласие на обработку моих <a href="#">персональных данных</a></span>';
+    $html .= '</label>';
+
+    $html .= '</form>';
+
+    return $html;
 }
 
 /**
@@ -321,7 +375,8 @@ function nedv_property_inquiry_form($property_id = '', $property_title = '')
             'label' => 'Я даю согласие на обработку моих <a href="#">персональных данных</a>',
             'required' => true,
             'value' => '1',
-            'id' => 'property-consent'
+            'id' => 'property-consent',
+            'checked' => true
         )
     );
 

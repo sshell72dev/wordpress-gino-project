@@ -33,11 +33,13 @@ wordpress-gino-project/
 ## 🛠 Установка
 
 1. **Клонируйте репозиторий:**
+
    ```bash
    git clone https://github.com/your-username/wordpress-gino-project.git
    ```
 
 2. **Установите в WordPress:**
+
    - Скопируйте папку в `/wp-content/themes/`
    - Активируйте тему в админке WordPress
 
@@ -48,17 +50,31 @@ wordpress-gino-project/
 ## ⚙️ Настройка
 
 ### Система форм
+
 - Перейдите в **Внешний вид** → **Настроить** → **Настройки форм**
 - Укажите email получателя заявок
 
 ### Фильтры недвижимости
+
 - Создайте термины в таксономии **Property Type**
 - Настройте ACF поля для каждого термина
 - Укажите шаблон в поле **Template**
 
+### Заполнение ACF полей
+
+📖 **Подробная инструкция:** См. файл [ACF_FILLING_INSTRUCTIONS.md](ACF_FILLING_INSTRUCTIONS.md)
+
+В инструкции описано:
+
+- Как заполнять настройки футера (контакты, социальные сети, банки)
+- Поля для объектов недвижимости
+- Поля для ЖК и застройщиков
+- Рекомендации по заполнению
+
 ## 📝 Использование
 
 ### Формы
+
 ```php
 // Форма консультации
 echo nedv_consultation_form();
@@ -71,6 +87,7 @@ echo nedv_property_inquiry_form($property_id, $property_title);
 ```
 
 ### Фильтры
+
 ```javascript
 // Инициализация фильтра квартир
 NedvKvartiryFilter.init();
@@ -82,12 +99,15 @@ NedvCustomSelect.init();
 ## 🔧 Разработка
 
 ### Структура модулей
+
 Каждый модуль содержит:
+
 - `inc/` - PHP функции и обработчики
 - `assets/js/` - JavaScript логика
 - `templates/` - HTML шаблоны
 
 ### Добавление нового типа недвижимости
+
 1. Создайте новый модуль по аналогии с `kvartiry/`
 2. Добавьте термины в таксономию `property_type`
 3. Настройте ACF поля
@@ -112,11 +132,13 @@ NedvCustomSelect.init();
 ## 🎨 Стили и скрипты
 
 ### CSS
+
 - `swiper-bundle.css` - Слайдер
 - `fancybox.min.css` - Модальные окна
 - `style.css` - Основные стили
 
 ### JavaScript
+
 - `swiper-bundle.js` - Слайдер
 - `modal.js` - Модальные окна
 - `metro.js` - Метро станции
@@ -126,6 +148,7 @@ NedvCustomSelect.init();
 ## 📞 Поддержка
 
 При возникновении вопросов или проблем:
+
 1. Проверьте консоль браузера на ошибки JavaScript
 2. Включите `WP_DEBUG` в `wp-config.php`
 3. Проверьте логи ошибок WordPress

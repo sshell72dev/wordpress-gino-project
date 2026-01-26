@@ -1,0 +1,66 @@
+[
+    {
+        "key": "group_nedv_special_offers",
+        "title": "Настройки специальных предложений",
+        "fields": [
+            {
+                "key": "field_special_offers_title",
+                "label": "Заголовок секции",
+                "name": "special_offers_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок для секции специальных предложений",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Специальные предложения",
+                "placeholder": "Специальные предложения",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_special_offers_subtitle",
+                "label": "Подзаголовок секции",
+                "name": "special_offers_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подзаголовок для секции специальных предложений",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 2
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для секции специальных предложений",
+        "show_in_rest": 0
+    }
+]

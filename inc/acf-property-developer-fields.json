@@ -1,0 +1,269 @@
+[
+    {
+        "key": "group_nedv_property_developer",
+        "title": "Связь с застройщиком",
+        "fields": [
+            {
+                "key": "field_property_developer",
+                "label": "Застройщик",
+                "name": "property_developer",
+                "aria-label": "",
+                "type": "post_object",
+                "instructions": "Выберите застройщика для данного объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "developer"
+                ],
+                "taxonomy": "",
+                "allow_null": true,
+                "multiple": false,
+                "return_format": "object",
+                "ui": 1
+            },
+            {
+                "key": "field_property_is_special",
+                "label": "Специальное предложение",
+                "name": "property_is_special",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Отметить как специальное предложение",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_property_is_action",
+                "label": "Акция",
+                "name": "property_is_action",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Отметить как акцию",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_property_price",
+                "label": "Цена",
+                "name": "property_price",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Текущая цена объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "93 000 000 ₽",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_old_price",
+                "label": "Старая цена",
+                "name": "property_old_price",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Старая цена (для акций)",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "110 000 000 ₽",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_area",
+                "label": "Площадь",
+                "name": "property_area",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Площадь объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "74,91 м²",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_floor",
+                "label": "Этаж",
+                "name": "property_floor",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Этаж объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "4/6 этаж",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_delivery",
+                "label": "Срок сдачи",
+                "name": "property_delivery",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Срок сдачи объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Сдача корпуса 4 кв. 2025",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_metro",
+                "label": "Метро",
+                "name": "property_metro",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Ближайшие станции метро",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Маяковская - 10 мин пешком",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_address",
+                "label": "Адрес",
+                "name": "property_address",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Адрес объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Парк Фонте, Новорижское шоссе 28км от МКАД",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_building",
+                "label": "Жилой комплекс",
+                "name": "property_building",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Название жилого комплекса",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "ЖК «Лайн»",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_description",
+                "label": "Описание",
+                "name": "property_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Описание объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Описание объекта...",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 4
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "property"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Дополнительные поля для объектов недвижимости",
+        "show_in_rest": 0
+    }
+]

@@ -1,0 +1,838 @@
+[
+    {
+        "key": "group_nedv_home_page",
+        "title": "Настройки главной страницы",
+        "fields": [
+            {
+                "key": "field_home_hero_title",
+                "label": "Заголовок Hero секции",
+                "name": "hero_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Продажа элитной недвижимости",
+                "placeholder": "Продажа элитной недвижимости",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_hero_subtitle",
+                "label": "Подзаголовок Hero секции",
+                "name": "hero_subtitle",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_quick_search_tags",
+                "label": "Теги быстрого поиска",
+                "name": "quick_search_tags",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "Настройте теги для быстрого поиска. Каждый тег может применять фильтр к определенному полю.",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить тег",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_tag_text",
+                        "label": "Текст тега",
+                        "name": "tag_text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Текст, который будет отображаться на теге",
+                        "required": true,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Москва сити",
+                        "maxlength": "",
+                        "placeholder": "Москва сити",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_quick_search_tags"
+                    },
+                    {
+                        "key": "field_home_tag_filter_type",
+                        "label": "Тип фильтра",
+                        "name": "filter_type",
+                        "aria-label": "",
+                        "type": "select",
+                        "instructions": "Выберите тип фильтра, который будет применен при клике на тег",
+                        "required": true,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "25",
+                            "class": "",
+                            "id": ""
+                        },
+                        "choices": {
+                            "property_type": "Тип недвижимости",
+                            "rooms": "Количество комнат",
+                            "finishing": "Отделка",
+                            "search": "Поиск по тексту"
+                        },
+                        "default_value": "search",
+                        "allow_null": false,
+                        "multiple": false,
+                        "ui": true,
+                        "ajax": false,
+                        "return_format": "value",
+                        "placeholder": "",
+                        "parent_repeater": "field_home_quick_search_tags"
+                    },
+                    {
+                        "key": "field_home_tag_filter_value",
+                        "label": "Значение фильтра",
+                        "name": "filter_value",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Значение для фильтра (slug для property_type, значение для rooms/finishing, текст для search)",
+                        "required": true,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "45",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "kvartiry, 1, euro, Москва сити",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_quick_search_tags"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_benefits_title",
+                "label": "Заголовок преимуществ",
+                "name": "benefits_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "features": "Преимущества работы с нами",
+                "placeholder": "Преимущества работы с нами",
+                "maxlength": "",
+                "prepend": "",
+                "append": "",
+                "default_value": ""
+            },
+            {
+                "key": "field_home_benefits_subtitle",
+                "label": "Подзаголовок преимуществ",
+                "name": "benefits_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 2,
+                "default_value": "Более 26 лет компания предоставляет агентские и конातские услуги на рынке недвижимости России. В настоящее время в группу компаний входят два офиса в Москве и Санкт-Петербурге",
+                "placeholder": "Более 26 лет компания предоставляет агентские и консалтинговые услуги на рынке недвижимости России. В настоящее время в группу компаний входят два офиса в Москве и Санкт-Петербурге",
+                "new_lines": "br",
+                "maxlength": ""
+            },
+            {
+                "key": "field_home_benefits",
+                "label": "Преимущества",
+                "name": "benefits",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить преимущество",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_benefit_icon",
+                        "label": "Иконка",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "mime_types": "svg,png,jpg,jpeg",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_benefits"
+                    },
+                    {
+                        "key": "field_home_benefit_title",
+                        "label": "Заголовок",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Лучшее ценовое предложение",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_benefits"
+                    },
+                    {
+                        "key": "field_home_benefit_description",
+                        "label": "Описание",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "20",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_benefits"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_property_cards",
+                "label": "Карточки типов недвижимости",
+                "name": "property_cards",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить карточку",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_property_card_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "jpg,jpeg,png,webp",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_title",
+                        "label": "Заголовок",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "25",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Городская",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_subtitle",
+                        "label": "Подзаголовок",
+                        "name": "subtitle",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "25",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "недвижимость",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_count",
+                        "label": "Количество предложений",
+                        "name": "count",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "20",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "3150 предложений",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_link",
+                        "label": "Ссылка",
+                        "name": "link",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "parent_repeater": "field_home_property_cards",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_home_company_title",
+                "label": "Заголовок блока компании",
+                "name": "company_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "О компании",
+                "placeholder": "О компании",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_company_description",
+                "label": "Описание компании",
+                "name": "company_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 4,
+                "default_value": "Более 26 лет компания предоставляет агентские и консалтинговые услуги на рынке недвижимости России. В настоящее время в группу компаний входят два офиса в Москве и Санкт-Петербурге, подразделение по управлению коммерческой недвижимостью по России и PARUS Real Estate – центр международного бизнеса группы в Дубае. NF Group сопровождает сделки с объектами недвижимости, оказывая агентские и консалтинговые услуги частным и корпоративным инвесторам, арендаторам, девелоперам и другим.",
+                "placeholder": "Описание компании",
+                "new_lines": "br",
+                "maxlength": ""
+            },
+            {
+                "key": "field_home_company_image",
+                "label": "Изображение компании",
+                "name": "company_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all",
+                "mime_types": "jpg,jpeg,png,webp",
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0
+            },
+            {
+                "key": "field_home_company_stats",
+                "label": "Статистика компании",
+                "name": "company_stats",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить статистику",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_company_stat_number",
+                        "label": "Число",
+                        "name": "number",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 26,
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_company_stats"
+                    },
+                    {
+                        "key": "field_home_company_stat_suffix",
+                        "label": "Суффикс",
+                        "name": "suffix",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "20",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "+",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_company_stats"
+                    },
+                    {
+                        "key": "field_home_company_stat_description",
+                        "label": "Описание",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "лет на рынке недвижимости",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_company_stats"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_company_button_text",
+                "label": "Текст кнопки компании",
+                "name": "company_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Подробнее",
+                "placeholder": "Подробнее",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_company_button_url",
+                "label": "Ссылка кнопки компании",
+                "name": "company_button_url",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_partners",
+                "label": "Партнеры",
+                "name": "partners",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить партнера",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_partner_logo",
+                        "label": "Логотип партнера",
+                        "name": "logo",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "mime_types": "svg,png,jpg,jpeg",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_partners"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_benefits_items",
+                "label": "Элементы преимуществ",
+                "name": "benefits_items",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить элемент преимущества",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_benefit_item_icon",
+                        "label": "Иконка",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "mime_types": "svg,png,jpg,jpeg",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_benefits_items"
+                    },
+                    {
+                        "key": "field_home_benefit_item_title",
+                        "label": "Заголовок",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "70",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Сопровождаем сделки с объектами недвижимости",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_benefits_items"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_experts_title",
+                "label": "Заголовок блока экспертов",
+                "name": "experts_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Наши эксперты",
+                "placeholder": "Наши эксперты",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_experts_subtitle",
+                "label": "Подзаголовок блока экспертов",
+                "name": "experts_subtitle",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                " lacklabel": "",
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_blog_title",
+                "label": "Заголовок блока блога",
+                "name": "blog_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Блог",
+                "placeholder": "Блог",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_blog_button_text",
+                "label": "Текст кнопки блога",
+                "name": "blog_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Все статьи",
+                "placeholder": "Все статьи",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_blog_button_url",
+                "label": "Ссылка кнопки блога",
+                "name": "blog_button_url",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-home.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    }
+]

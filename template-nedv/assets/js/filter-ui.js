@@ -55,10 +55,13 @@ window.NedvFilterUI = window.NedvFilterUI || {};
             window.NedvFilterKvartiry.filterProperties();
         });
         
-        // Обработчик сброса фильтров
+        // Обработчик сброса фильтров - перезагрузка страницы без GET параметров
         $('.filtr-btn-reset').on('click', function(e) {
             e.preventDefault();
-            resetFilters();
+            // Получаем базовый URL без параметров
+            const baseUrl = window.location.protocol + '//' + window.location.host + window.location.pathname;
+            // Перезагружаем страницу без GET параметров
+            window.location.href = baseUrl;
         });
     }
     

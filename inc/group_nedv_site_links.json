@@ -1,0 +1,66 @@
+[
+  {
+      "key": "group_nedv_site_links",
+      "title": "Ссылки сайта",
+      "fields": [
+          {
+              "key": "field_map_search_url",
+              "label": "Ссылка «Поиск по карте»",
+              "name": "map_search_url",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Укажите ссылку на страницу поиска по карте",
+              "required": 0,
+              "conditional_logic": false,
+              "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+              },
+              "default_value": "",
+              "placeholder": "https:\/\/example.com\/poisk-kvartiry",
+              "maxlength": "",
+              "prepend": "",
+              "append": ""
+          },
+          {
+              "key": "field_route_url",
+              "label": "Ссылка «Построить маршрут»",
+              "name": "route_url",
+              "aria-label": "",
+              "type": "text",
+              "instructions": "Укажите ссылку для построения маршрута (Яндекс\/Google карты)",
+              "required": 0,
+              "conditional_logic": false,
+              "wrapper": {
+                  "width": "",
+                  "class": "",
+                  "id": ""
+              },
+              "default_value": "",
+              "placeholder": "https:\/\/yandex.ru\/maps\/?rtext=...",
+              "maxlength": "",
+              "prepend": "",
+              "append": ""
+          }
+      ],
+      "location": [
+          [
+              {
+                  "param": "options_page",
+                  "operator": "==",
+                  "value": "acf-options-footer"
+              }
+          ]
+      ],
+      "menu_order": 0,
+      "position": "normal",
+      "style": "default",
+      "label_placement": "top",
+      "instruction_placement": "label",
+      "hide_on_screen": "",
+      "active": true,
+      "description": "",
+      "show_in_rest": 0
+  }
+]

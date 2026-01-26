@@ -1,0 +1,126 @@
+[
+    {
+        "key": "group_nedv_contacts",
+        "title": "Настройки страницы контактов",
+        "fields": [
+            {
+                "key": "field_contact_title",
+                "label": "Заголовок страницы",
+                "name": "contact_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Контакты",
+                "placeholder": "Контакты",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_contact_subtitle",
+                "label": "Подзаголовок страницы",
+                "name": "contact_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": ""
+            },
+            {
+                "key": "field_contact_map_iframe",
+                "label": "Код карты (iframe)",
+                "name": "contact_map_iframe",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Вставьте код iframe для карты",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "<iframe src=\"https:\/\/yandex.ru\/map-widget\/v1\/-\/CHG8MQZS?embed=1&mode=search\"><\/iframe>",
+                "new_lines": "",
+                "maxlength": "",
+                "placeholder": "",
+                "rows": ""
+            },
+            {
+                "key": "field_consultation_title",
+                "label": "Заголовок секции консультации",
+                "name": "consultation_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Есть вопросы? <span>Будем рады ответить<\/span>",
+                "placeholder": "Есть вопросы? <span>Будем рады ответить<\/span>",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_consultation_subtitle",
+                "label": "Подзаголовок секции консультации",
+                "name": "consultation_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.",
+                "placeholder": "Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-contacts.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для страницы контактов",
+        "show_in_rest": 0
+    }
+]

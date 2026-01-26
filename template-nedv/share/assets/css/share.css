@@ -1,0 +1,6 @@
+.share {
+	cursor: pointer;
+}
+.share:active { opacity: .85; }
+
+

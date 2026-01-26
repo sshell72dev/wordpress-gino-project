@@ -1,5 +1,3112 @@
 [
     {
+        "key": "group_nedv_global",
+        "title": "Глобальные настройки",
+        "fields": [
+            {
+                "key": "field_global_phone",
+                "label": "Телефон",
+                "name": "global_phone",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "+7 (999) 000 98 80",
+                "maxlength": "",
+                "placeholder": "+7 (999) 000 98 80",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_global_email",
+                "label": "Email",
+                "name": "global_email",
+                "aria-label": "",
+                "type": "email",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "rent@haus.ru",
+                "placeholder": "rent@haus.ru",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_global_address",
+                "label": "Адрес",
+                "name": "global_address",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "ул. Арбатская 1, г. Подольск",
+                "maxlength": "",
+                "placeholder": "ул. Арбатская 1, г. Подольск",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_global_schedule",
+                "label": "График работы",
+                "name": "global_schedule",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Ежедневно с 9:00 до 21:00",
+                "maxlength": "",
+                "placeholder": "Ежедневно с 9:00 до 21:00",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_global_social",
+                "label": "Социальные сети",
+                "name": "global_social",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "button_label": "Добавить ссылку",
+                "min": 0,
+                "max": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_global_social_name",
+                        "label": "Название",
+                        "name": "name",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "parent_repeater": "field_global_social",
+                        "default_value": "WhatsApp",
+                        "maxlength": "",
+                        "placeholder": "WhatsApp",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_global_social_url",
+                        "label": "URL",
+                        "name": "url",
+                        "aria-label": "",
+                        "type": "url",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "parent_repeater": "field_global_social",
+                        "default_value": "https:\/\/wa.me\/79990009880",
+                        "placeholder": "https:\/\/wa.me\/79990009880"
+                    },
+                    {
+                        "key": "field_global_social_icon",
+                        "label": "Иконка (SVG\/изображение)",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "library": "all",
+                        "parent_repeater": "field_global_social",
+                        "preview_size": "medium",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "mime_types": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_home_page",
+        "title": "Настройки главной страницы",
+        "fields": [
+            {
+                "key": "field_home_hero_title",
+                "label": "Заголовок Hero секции",
+                "name": "hero_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Продажа элитной недвижимости",
+                "placeholder": "Продажа элитной недвижимости",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_hero_subtitle",
+                "label": "Подзаголовок Hero секции",
+                "name": "hero_subtitle",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_quick_search_tags",
+                "label": "Теги быстрого поиска",
+                "name": "quick_search_tags",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить тег",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_tag_text",
+                        "label": "Текст тега",
+                        "name": "tag_text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Москва сити",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_quick_search_tags"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_benefits_title",
+                "label": "Заголовок преимуществ",
+                "name": "benefits_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "features": "Преимущества работы с нами",
+                "placeholder": "Преимущества работы с нами",
+                "maxlength": "",
+                "prepend": "",
+                "append": "",
+                "default_value": ""
+            },
+            {
+                "key": "field_home_benefits_subtitle",
+                "label": "Подзаголовок преимуществ",
+                "name": "benefits_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 2,
+                "default_value": "Более 26 лет компания предоставляет агентские и конातские услуги на рынке недвижимости России. В настоящее время в группу компаний входят два офиса в Москве и Санкт-Петербурге",
+                "placeholder": "Более 26 лет компания предоставляет агентские и консалтинговые услуги на рынке недвижимости России. В настоящее время в группу компаний входят два офиса в Москве и Санкт-Петербурге",
+                "new_lines": "br",
+                "maxlength": ""
+            },
+            {
+                "key": "field_home_benefits",
+                "label": "Преимущества",
+                "name": "benefits",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить преимущество",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_benefit_icon",
+                        "label": "Иконка",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "mime_types": "svg,png,jpg,jpeg",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_benefits"
+                    },
+                    {
+                        "key": "field_home_benefit_title",
+                        "label": "Заголовок",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Лучшее ценовое предложение",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_benefits"
+                    },
+                    {
+                        "key": "field_home_benefit_description",
+                        "label": "Описание",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "20",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_benefits"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_property_cards",
+                "label": "Карточки типов недвижимости",
+                "name": "property_cards",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить карточку",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_property_card_image",
+                        "label": "Изображение",
+                        "name": "image",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "mime_types": "jpg,jpeg,png,webp",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_title",
+                        "label": "Заголовок",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "25",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Городская",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_subtitle",
+                        "label": "Подзаголовок",
+                        "name": "subtitle",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "25",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "недвижимость",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_count",
+                        "label": "Количество предложений",
+                        "name": "count",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "20",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "3150 предложений",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_property_cards"
+                    },
+                    {
+                        "key": "field_home_property_card_link",
+                        "label": "Ссылка",
+                        "name": "link",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "",
+                        "placeholder": "",
+                        "parent_repeater": "field_home_property_cards",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_home_company_title",
+                "label": "Заголовок блока компании",
+                "name": "company_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "О компании",
+                "placeholder": "О компании",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_company_description",
+                "label": "Описание компании",
+                "name": "company_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "rows": 4,
+                "default_value": "Более 26 лет компания предоставляет агентские и консалтинговые услуги на рынке недвижимости России. В настоящее время в группу компаний входят два офиса в Москве и Санкт-Петербурге, подразделение по управлению коммерческой недвижимостью по России и PARUS Real Estate – центр международного бизнеса группы в Дубае. NF Group сопровождает сделки с объектами недвижимости, оказывая агентские и консалтинговые услуги частным и корпоративным инвесторам, арендаторам, девелоперам и другим.",
+                "placeholder": "Описание компании",
+                "new_lines": "br",
+                "maxlength": ""
+            },
+            {
+                "key": "field_home_company_image",
+                "label": "Изображение компании",
+                "name": "company_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all",
+                "mime_types": "jpg,jpeg,png,webp",
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0
+            },
+            {
+                "key": "field_home_company_stats",
+                "label": "Статистика компании",
+                "name": "company_stats",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить статистику",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_company_stat_number",
+                        "label": "Число",
+                        "name": "number",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 26,
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_company_stats"
+                    },
+                    {
+                        "key": "field_home_company_stat_suffix",
+                        "label": "Суффикс",
+                        "name": "suffix",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "20",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "+",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_company_stats"
+                    },
+                    {
+                        "key": "field_home_company_stat_description",
+                        "label": "Описание",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "50",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "лет на рынке недвижимости",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_company_stats"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_company_button_text",
+                "label": "Текст кнопки компании",
+                "name": "company_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Подробнее",
+                "placeholder": "Подробнее",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_company_button_url",
+                "label": "Ссылка кнопки компании",
+                "name": "company_button_url",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_partners",
+                "label": "Партнеры",
+                "name": "partners",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить партнера",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_partner_logo",
+                        "label": "Логотип партнера",
+                        "name": "logo",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "mime_types": "svg,png,jpg,jpeg",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_partners"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_benefits_items",
+                "label": "Элементы преимуществ",
+                "name": "benefits_items",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 0,
+                "max": 0,
+                "layout": "table",
+                "button_label": "Добавить элемент преимущества",
+                "collapsed": "",
+                "rows_per_page": 20,
+                "sub_fields": [
+                    {
+                        "key": "field_home_benefit_item_icon",
+                        "label": "Иконка",
+                        "name": "icon",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "30",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "url",
+                        "preview_size": "thumbnail",
+                        "library": "all",
+                        "mime_types": "svg,png,jpg,jpeg",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "parent_repeater": "field_home_benefits_items"
+                    },
+                    {
+                        "key": "field_home_benefit_item_title",
+                        "label": "Заголовок",
+                        "name": "title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "70",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Сопровождаем сделки с объектами недвижимости",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_home_benefits_items"
+                    }
+                ]
+            },
+            {
+                "key": "field_home_experts_title",
+                "label": "Заголовок блока экспертов",
+                "name": "experts_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Наши эксперты",
+                "placeholder": "Наши эксперты",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_experts_subtitle",
+                "label": "Подзаголовок блока экспертов",
+                "name": "experts_subtitle",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                " lacklabel": "",
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_blog_title",
+                "label": "Заголовок блока блога",
+                "name": "blog_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Блог",
+                "placeholder": "Блог",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_blog_button_text",
+                "label": "Текст кнопки блога",
+                "name": "blog_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Все статьи",
+                "placeholder": "Все статьи",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_home_blog_button_url",
+                "label": "Ссылка кнопки блога",
+                "name": "blog_button_url",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-home.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": [
+            "the_content"
+        ],
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_nedv_modals",
+        "title": "Настройки модальных окон",
+        "fields": [
+            {
+                "key": "field_modals_settings",
+                "label": "Настройки модальных окон",
+                "name": "modals_settings",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_modal_title",
+                        "label": "Заголовок модального окна",
+                        "name": "modal_title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Заказать звонок",
+                        "placeholder": "Заказать звонок",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_modal_description",
+                        "label": "Описание модального окна",
+                        "name": "modal_description",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.",
+                        "placeholder": "Описание модального окна",
+                        "rows": 3,
+                        "new_lines": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_success_title",
+                        "label": "Заголовок успешной отправки",
+                        "name": "success_title",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Спасибо",
+                        "placeholder": "Спасибо",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_success_message",
+                        "label": "Сообщение об успешной отправке",
+                        "name": "success_message",
+                        "aria-label": "",
+                        "type": "textarea",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Мы получили вашу заявку и ответим Вам в течении 15 минут",
+                        "placeholder": "Сообщение об успешной отправке",
+                        "rows": 2,
+                        "new_lines": "",
+                        "maxlength": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки модальных окон для всего сайта",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_reviews",
+        "title": "Настройки отзывов",
+        "fields": [
+            {
+                "key": "field_reviews_page_title",
+                "label": "Заголовок страницы отзывов",
+                "name": "page_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Отзывы клиентов",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_reviews_video_tab_title",
+                "label": "Заголовок вкладки видео отзывов",
+                "name": "video_tab_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Видео отзывы",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_reviews_yandex_tab_title",
+                "label": "Заголовок вкладки Яндекс отзывов",
+                "name": "yandex_tab_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "50",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Отзывы Яндекс",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_reviews_section_title",
+                "label": "Заголовок секции отзывов",
+                "name": "section_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Отзывы клиентов",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_reviews_video_reviews",
+                "label": "Видео отзывы",
+                "name": "video_reviews",
+                "aria-label": "",
+                "type": "repeater",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "table",
+                "button_label": "Добавить видео отзыв",
+                "min": 0,
+                "max": 0,
+                "rows_per_page": 20,
+                "collapsed": "",
+                "sub_fields": [
+                    {
+                        "key": "field_review_video_thumbnail",
+                        "label": "Превью видео",
+                        "name": "thumbnail",
+                        "aria-label": "",
+                        "type": "image",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all",
+                        "min_width": 0,
+                        "min_height": 0,
+                        "min_size": 0,
+                        "max_width": 0,
+                        "max_height": 0,
+                        "max_size": 0,
+                        "mime_types": "",
+                        "parent_repeater": "field_reviews_video_reviews"
+                    },
+                    {
+                        "key": "field_review_video_url",
+                        "label": "URL видео (YouTube)",
+                        "name": "video_url",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Вставьте ссылку на YouTube видео",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "https:\/\/www.youtube.com\/watch?v=0mh5d2a8wp0",
+                        "placeholder": "https:\/\/www.youtube.com\/watch?v=...",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_reviews_video_reviews"
+                    },
+                    {
+                        "key": "field_review_video_client_name",
+                        "label": "Имя клиента",
+                        "name": "client_name",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Ирина Петрова",
+                        "placeholder": "Ирина Петрова",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_reviews_video_reviews"
+                    },
+                    {
+                        "key": "field_review_video_property",
+                        "label": "Объект недвижимости",
+                        "name": "property",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Пентхаус Веспер Тверская",
+                        "placeholder": "Пентхаус Веспер Тверская",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": "",
+                        "parent_repeater": "field_reviews_video_reviews"
+                    }
+                ]
+            },
+            {
+                "key": "field_reviews_yandex_settings",
+                "label": "Настройки Яндекс отзывов",
+                "name": "yandex_settings",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_yandex_company_name",
+                        "label": "Название компании",
+                        "name": "company_name",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Элитная недвижимость в Москве и МО",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_yandex_overall_rating",
+                        "label": "Общий рейтинг",
+                        "name": "overall_rating",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": 5,
+                        "min": 1,
+                        "max": 5,
+                        "step": 0.1,
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_yandex_platforms",
+                        "label": "Платформы отзывов",
+                        "name": "platforms",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "table",
+                        "button_label": "Добавить платформу",
+                        "min": 0,
+                        "max": 0,
+                        "rows_per_page": 20,
+                        "collapsed": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_yandex_platform_icon",
+                                "label": "Иконка платформы",
+                                "name": "icon",
+                                "aria-label": "",
+                                "type": "image",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "thumbnail",
+                                "library": "all",
+                                "min_width": 0,
+                                "min_height": 0,
+                                "min_size": 0,
+                                "max_width": 0,
+                                "max_height": 0,
+                                "max_size": 0,
+                                "mime_types": "",
+                                "parent_repeater": "field_yandex_platforms"
+                            },
+                            {
+                                "key": "field_yandex_platform_name",
+                                "label": "Название платформы",
+                                "name": "name",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "Карты",
+                                "placeholder": "Карты",
+                                "maxlength": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_platforms"
+                            },
+                            {
+                                "key": "field_yandex_platform_rating",
+                                "label": "Рейтинг",
+                                "name": "rating",
+                                "aria-label": "",
+                                "type": "number",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": 4.9,
+                                "min": 1,
+                                "max": 5,
+                                "step": 0.1,
+                                "placeholder": "4.9",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_platforms"
+                            },
+                            {
+                                "key": "field_yandex_platform_reviews_count",
+                                "label": "Количество отзывов",
+                                "name": "reviews_count",
+                                "aria-label": "",
+                                "type": "number",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": 26,
+                                "placeholder": 26,
+                                "min": "",
+                                "max": "",
+                                "step": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_platforms"
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_yandex_detailed_reviews",
+                        "label": "Детальные отзывы пользователей",
+                        "name": "detailed_reviews",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "block",
+                        "button_label": "Добавить отзыв пользователя",
+                        "min": 0,
+                        "max": 0,
+                        "rows_per_page": 20,
+                        "collapsed": "",
+                        "sub_fields": [
+                            {
+                                "key": "field_yandex_review_user_avatar",
+                                "label": "Аватар пользователя",
+                                "name": "user_avatar",
+                                "aria-label": "",
+                                "type": "image",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "thumbnail",
+                                "library": "all",
+                                "min_width": 0,
+                                "min_height": 0,
+                                "min_size": 0,
+                                "max_width": 0,
+                                "max_height": 0,
+                                "max_size": 0,
+                                "mime_types": "",
+                                "parent_repeater": "field_yandex_detailed_reviews"
+                            },
+                            {
+                                "key": "field_yandex_review_user_name",
+                                "label": "Имя пользователя",
+                                "name": "user_name",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "Ирина Петрова",
+                                "placeholder": "Ирина Петрова",
+                                "maxlength": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_detailed_reviews"
+                            },
+                            {
+                                "key": "field_yandex_review_user_level",
+                                "label": "Уровень эксперта",
+                                "name": "user_level",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "Знаток 24 уровня",
+                                "placeholder": "Знаток 24 уровня",
+                                "maxlength": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_detailed_reviews"
+                            },
+                            {
+                                "key": "field_yandex_review_rating",
+                                "label": "Рейтинг отзыва",
+                                "name": "rating",
+                                "aria-label": "",
+                                "type": "number",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": 5,
+                                "min": 1,
+                                "max": 5,
+                                "step": 1,
+                                "placeholder": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_detailed_reviews"
+                            },
+                            {
+                                "key": "field_yandex_review_date",
+                                "label": "Дата отзыва",
+                                "name": "review_date",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "4 января 2023",
+                                "placeholder": "4 января 2023",
+                                "maxlength": "",
+                                "prepend": "",
+                                "append": "",
+                                "parent_repeater": "field_yandex_detailed_reviews"
+                            },
+                            {
+                                "key": "field_yandex_review_text",
+                                "label": "Текст отзыва",
+                                "name": "review_text",
+                                "aria-label": "",
+                                "type": "textarea",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "Пентхаус Веспер Тверская — это действительно впечатляющее место, где можно насладиться жизнью в самом сердце города, ощущая одновременно комфорт, роскошь и уединение.",
+                                "placeholder": "Текст отзыва",
+                                "rows": 3,
+                                "new_lines": "",
+                                "maxlength": "",
+                                "parent_repeater": "field_yandex_detailed_reviews"
+                            }
+                        ]
+                    },
+                    {
+                        "key": "field_yandex_slider_settings",
+                        "label": "Настройки слайдера",
+                        "name": "slider_settings",
+                        "aria-label": "",
+                        "type": "group",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "layout": "block",
+                        "sub_fields": [
+                            {
+                                "key": "field_yandex_slider_title",
+                                "label": "Заголовок слайдера",
+                                "name": "slider_title",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "Элитная недвижимость в Москве и МО",
+                                "placeholder": "Элитная недвижимость в Москве и МО",
+                                "maxlength": "",
+                                "prepend": "",
+                                "append": ""
+                            },
+                            {
+                                "key": "field_yandex_slider_reviews_count",
+                                "label": "Количество отзывов в слайдере",
+                                "name": "slider_reviews_count",
+                                "aria-label": "",
+                                "type": "number",
+                                "instructions": "",
+                                "required": false,
+                                "conditional_logic": false,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": 22,
+                                "placeholder": 22,
+                                "min": "",
+                                "max": "",
+                                "step": "",
+                                "prepend": "",
+                                "append": ""
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_reviews_buttons",
+                "label": "Настройки кнопок",
+                "name": "buttons",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_button_expert_text",
+                        "label": "Текст кнопки связи с экспертом",
+                        "name": "expert_text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Связаться с экспертом",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_button_all_reviews_text",
+                        "label": "Текст кнопки всех отзывов",
+                        "name": "all_reviews_text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Все отзывы",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_button_all_reviews_url",
+                        "label": "Ссылка на страницу всех отзывов",
+                        "name": "all_reviews_url",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "\/otzyvy.html",
+                        "placeholder": "\/otzyvy.html",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_button_yandex_all_url",
+                        "label": "Ссылка на все отзывы Яндекс",
+                        "name": "yandex_all_url",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "#",
+                        "maxlength": "",
+                        "prepend": "",
+                        "append": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "reviews_options"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки блока отзывов для всех страниц сайта",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_special_offers",
+        "title": "Настройки специальных предложений",
+        "fields": [
+            {
+                "key": "field_special_offers_title",
+                "label": "Заголовок секции",
+                "name": "special_offers_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок для секции специальных предложений",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Специальные предложения",
+                "placeholder": "Специальные предложения",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_special_offers_subtitle",
+                "label": "Подзаголовок секции",
+                "name": "special_offers_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подзаголовок для секции специальных предложений",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 2
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для секции специальных предложений",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_nedv_blog_post",
+        "title": "Настройки статьи блога",
+        "fields": [
+            {
+                "key": "field_blog_excerpt",
+                "label": "Краткое описание",
+                "name": "blog_excerpt",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Краткое описание статьи для карточки в блоге",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Введите краткое описание статьи...",
+                "maxlength": "",
+                "rows": 4,
+                "new_lines": "br"
+            },
+            {
+                "key": "field_blog_image",
+                "label": "Изображение для блога",
+                "name": "blog_image",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Изображение для отображения в списке статей блога",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "url",
+                "preview_size": "medium",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_blog_featured",
+                "label": "Рекомендуемая статья",
+                "name": "blog_featured",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Отметить статью как рекомендуемую",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_blog_category",
+                "label": "Категория статьи",
+                "name": "blog_category",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Выберите категорию статьи",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "news": "Новости",
+                    "tips": "Советы",
+                    "market": "Рынок недвижимости",
+                    "investment": "Инвестиции",
+                    "design": "Дизайн и интерьер",
+                    "legal": "Правовые вопросы"
+                },
+                "default_value": false,
+                "allow_null": 1,
+                "multiple": 0,
+                "ui": 0,
+                "return_format": "value",
+                "ajax": 0,
+                "placeholder": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "post"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Дополнительные поля для статей блога",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_404",
+        "title": "Настройки страницы 404",
+        "fields": [
+            {
+                "key": "field_error_404_title",
+                "label": "Заголовок страницы 404",
+                "name": "error_404_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Страница не найдена",
+                "placeholder": "Страница не найдена",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_error_404_description",
+                "label": "Описание страницы 404",
+                "name": "error_404_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Страница не найдена или находится в разработке",
+                "placeholder": "Страница не найдена или находится в разработке",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": ""
+            },
+            {
+                "key": "field_error_404_button_text",
+                "label": "Текст кнопки",
+                "name": "error_404_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Перейти на главную",
+                "placeholder": "Перейти на главную",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_error_404_button_url",
+                "label": "URL кнопки",
+                "name": "error_404_button_url",
+                "aria-label": "",
+                "type": "url",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "Оставьте пустым для главной страницы"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "nedv-site-settings"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для страницы 404",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_blog",
+        "title": "Настройки страницы блога",
+        "fields": [
+            {
+                "key": "field_blog_title",
+                "label": "Заголовок страницы",
+                "name": "blog_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок страницы блога",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Блог",
+                "placeholder": "Блог",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            },
+            {
+                "key": "field_blog_subtitle",
+                "label": "Подзаголовок страницы",
+                "name": "blog_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подзаголовок страницы блога",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Полезные статьи о недвижимости и новости компании",
+                "placeholder": "Полезные статьи о недвижимости и новости компании",
+                "maxlength": "",
+                "rows": 2,
+                "new_lines": "br"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-blog.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для страницы блога",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_contacts",
+        "title": "Настройки страницы контактов",
+        "fields": [
+            {
+                "key": "field_contact_title",
+                "label": "Заголовок страницы",
+                "name": "contact_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Контакты",
+                "placeholder": "Контакты",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_contact_subtitle",
+                "label": "Подзаголовок страницы",
+                "name": "contact_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": ""
+            },
+            {
+                "key": "field_contact_map_iframe",
+                "label": "Код карты (iframe)",
+                "name": "contact_map_iframe",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Вставьте код iframe для карты",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "<iframe src=\"https:\/\/yandex.ru\/map-widget\/v1\/-\/CHG8MQZS?embed=1&mode=search\"><\/iframe>",
+                "new_lines": "",
+                "maxlength": "",
+                "placeholder": "",
+                "rows": ""
+            },
+            {
+                "key": "field_consultation_title",
+                "label": "Заголовок секции консультации",
+                "name": "consultation_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Есть вопросы? <span>Будем рады ответить<\/span>",
+                "placeholder": "Есть вопросы? <span>Будем рады ответить<\/span>",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_consultation_subtitle",
+                "label": "Подзаголовок секции консультации",
+                "name": "consultation_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.",
+                "placeholder": "Пожалуйста, введите контактную информацию и наш менеджер свяжется с вами для удобного времени просмотра.",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-contacts.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для страницы контактов",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_footer_fields",
+        "title": "Настройки футера",
+        "fields": [
+            {
+                "key": "field_footer_contacts_section",
+                "label": "Контакты",
+                "name": "footer_contacts",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_footer_address",
+                        "label": "Адрес",
+                        "name": "address",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "ул. Арбатская 1, г. Подольск",
+                        "placeholder": "Введите адрес",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_email",
+                        "label": "Email",
+                        "name": "email",
+                        "aria-label": "",
+                        "type": "email",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "rent@haus.ru",
+                        "placeholder": "email@example.com",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_footer_phone",
+                        "label": "Телефон",
+                        "name": "phone",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "+7 (999) 000 98 80",
+                        "placeholder": "+7 (999) 000 00 00",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_schedule_text",
+                        "label": "График работы (основной текст)",
+                        "name": "schedule_text",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Ежедневно",
+                        "placeholder": "Например: Ежедневно",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_schedule_time",
+                        "label": "График работы (время)",
+                        "name": "schedule_time",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "с 9:00 до 21:00",
+                        "placeholder": "с 9:00 до 21:00",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_map_url",
+                        "label": "URL карты (iframe)",
+                        "name": "map_url",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Вставьте URL для iframe карты (Яндекс.Карты, Google Maps и т.д.)",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "https:\/\/yandex.ru\/map-widget\/v1\/-\/CHG8MQZS?embed=1&mode=search",
+                        "placeholder": "https:\/\/yandex.ru\/map-widget\/v1\/...",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_route_url",
+                        "label": "Ссылка «Построить маршрут»",
+                        "name": "route_url",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "Укажите ссылку для построения маршрута (Яндекс\/Google карты)",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "https:\/\/yandex.ru\/maps\/?rtext=...",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            },
+            {
+                "key": "field_footer_navigation_section",
+                "label": "Навигация",
+                "name": "footer_navigation",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_footer_description",
+                        "label": "Описание под логотипом",
+                        "name": "description",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "Продажа элитной недвижимости в Москве и МО",
+                        "placeholder": "Краткое описание компании",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_social",
+                        "label": "Социальные сети",
+                        "name": "social_networks",
+                        "aria-label": "",
+                        "type": "repeater",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "collapsed": "",
+                        "min": 0,
+                        "max": 0,
+                        "layout": "table",
+                        "button_label": "Добавить соц. сеть",
+                        "rows_per_page": 20,
+                        "sub_fields": [
+                            {
+                                "key": "field_social_type",
+                                "label": "Тип",
+                                "name": "type",
+                                "aria-label": "",
+                                "type": "select",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "choices": {
+                                    "whatsapp": "WhatsApp",
+                                    "telegram": "Telegram",
+                                    "vk": "VKontakte",
+                                    "facebook": "Facebook",
+                                    "instagram": "Instagram",
+                                    "youtube": "YouTube"
+                                },
+                                "default_value": "whatsapp",
+                                "allow_null": 0,
+                                "multiple": 0,
+                                "ui": 0,
+                                "return_format": "value",
+                                "ajax": 0,
+                                "placeholder": "",
+                                "parent_repeater": "field_footer_social"
+                            },
+                            {
+                                "key": "field_social_url",
+                                "label": "URL",
+                                "name": "url",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "#",
+                                "placeholder": "https:\/\/...",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": "",
+                                "parent_repeater": "field_footer_social"
+                            },
+                            {
+                                "key": "field_social_text",
+                                "label": "Текст ссылки (опционально)",
+                                "name": "text",
+                                "aria-label": "",
+                                "type": "text",
+                                "instructions": "",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "default_value": "",
+                                "placeholder": "Например: Написать в WhatsApp",
+                                "prepend": "",
+                                "append": "",
+                                "maxlength": "",
+                                "parent_repeater": "field_footer_social"
+                            },
+                            {
+                                "key": "field_social_icon",
+                                "label": "Иконка (опционально)",
+                                "name": "icon",
+                                "aria-label": "",
+                                "type": "image",
+                                "instructions": "Загрузите SVG\/PNG иконку. Если не задано — используется стандартная по типу.",
+                                "required": 0,
+                                "conditional_logic": 0,
+                                "wrapper": {
+                                    "width": "",
+                                    "class": "",
+                                    "id": ""
+                                },
+                                "return_format": "array",
+                                "preview_size": "thumbnail",
+                                "library": "all",
+                                "min_width": 0,
+                                "min_height": 0,
+                                "min_size": 0,
+                                "max_width": 0,
+                                "max_height": 0,
+                                "max_size": 0,
+                                "mime_types": "",
+                                "parent_repeater": "field_footer_social"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "key": "field_footer_bottom_section",
+                "label": "Нижняя часть футера",
+                "name": "footer_bottom",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_footer_privacy_link",
+                        "label": "Ссылка на политику конфиденциальности",
+                        "name": "privacy_link",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "\/privacy-policy",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_map_link",
+                        "label": "Ссылка на карту (текст: 'Поиск по карте')",
+                        "name": "map_link",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "\/map",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    },
+                    {
+                        "key": "field_footer_catalog_link",
+                        "label": "Ссылка на каталог (текст: 'Каталог застройщиков')",
+                        "name": "catalog_link",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": 0,
+                        "conditional_logic": 0,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "default_value": "#",
+                        "placeholder": "\/developers",
+                        "prepend": "",
+                        "append": "",
+                        "maxlength": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-footer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки футера сайта",
+        "show_in_rest": 0,
+        "modified": 1736700000
+    },
+    {
+        "key": "group_nedv_complex",
+        "title": "Поля ЖК",
+        "fields": [
+            {
+                "key": "field_complex_developer",
+                "label": "Застройщик",
+                "name": "developer",
+                "aria-label": "",
+                "type": "post_object",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "developer"
+                ],
+                "return_format": "id",
+                "taxonomy": [],
+                "allow_null": 0,
+                "multiple": 0,
+                "ui": 1,
+                "bidirectional_target": []
+            },
+            {
+                "key": "field_complex_delivery",
+                "label": "Срок сдачи",
+                "name": "delivery_term",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_complex_gallery",
+                "label": "Галерея",
+                "name": "gallery",
+                "aria-label": "",
+                "type": "gallery",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "preview_size": "medium",
+                "insert": "append",
+                "library": "all",
+                "min": 0,
+                "max": 0,
+                "min_width": 0,
+                "min_height": 0,
+                "min_size": 0,
+                "max_width": 0,
+                "max_height": 0,
+                "max_size": 0,
+                "mime_types": ""
+            },
+            {
+                "key": "field_complex_address",
+                "label": "Адрес",
+                "name": "address",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "complex"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_developer",
+        "title": "Поля застройщика",
+        "fields": [
+            {
+                "key": "field_developer_logo",
+                "label": "Логотип застройщика",
+                "name": "developer_logo",
+                "aria-label": "",
+                "type": "image",
+                "instructions": "Загрузите логотип застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "return_format": "array",
+                "preview_size": "medium",
+                "library": "all",
+                "min_width": "",
+                "min_height": "",
+                "min_size": "",
+                "max_width": "",
+                "max_height": "",
+                "max_size": "",
+                "mime_types": ""
+            },
+            {
+                "key": "field_developer_founded_year",
+                "label": "Год основания",
+                "name": "developer_founded_year",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Год основания компании",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 2006,
+                "placeholder": 2006,
+                "min": 1800,
+                "max": 2030,
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_houses_completed",
+                "label": "Домов сдано",
+                "name": "developer_houses_completed",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Количество сданных домов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 1,
+                "placeholder": 1,
+                "min": 0,
+                "max": 1000,
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_total_objects",
+                "label": "Объектов всего",
+                "name": "developer_total_objects",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Общее количество объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 1,
+                "placeholder": 1,
+                "min": 0,
+                "max": 10000,
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_objects_under_construction",
+                "label": "Объектов строится",
+                "name": "developer_objects_under_construction",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Количество объектов в строительстве",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 0,
+                "placeholder": 0,
+                "min": 0,
+                "max": 1000,
+                "step": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_description",
+                "label": "Описание застройщика",
+                "name": "developer_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подробное описание деятельности застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Компания занимается реализацией девелоперских проектов в сегменте элитной недвижимости Москвы. Компания полностью контролирует процесс создания объекта на всех этапах, начиная от разработки концепции и выбора места, завершая этапом продаж.",
+                "placeholder": "Описание деятельности застройщика...",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 5
+            },
+            {
+                "key": "field_developer_website",
+                "label": "Веб-сайт",
+                "name": "website",
+                "aria-label": "",
+                "type": "url",
+                "instructions": "Официальный веб-сайт застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "https:\/\/example.com",
+                "placeholder": "https:\/\/example.com"
+            },
+            {
+                "key": "field_developer_phone",
+                "label": "Телефон",
+                "name": "phone",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Контактный телефон застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "+7 (999) 000 98 80",
+                "placeholder": "+7 (999) 000 98 80",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_contact_button_text",
+                "label": "Текст кнопки контактов",
+                "name": "developer_contact_button_text",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Текст для кнопки контактов застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Контакты застройщика",
+                "placeholder": "Контакты застройщика",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_objects_title",
+                "label": "Заголовок секции объектов",
+                "name": "developer_objects_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок для секции объектов застройщика",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Объекты застройщика",
+                "placeholder": "Объекты застройщика",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_objects_subtitle",
+                "label": "Подзаголовок секции объектов",
+                "name": "developer_objects_subtitle",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Подзаголовок для секции объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "placeholder": "250 000 объектов жилой и коммерческой недвижимости по Москве",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 2
+            },
+            {
+                "key": "field_developer_map_title",
+                "label": "Заголовок карты объектов",
+                "name": "developer_map_title",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Заголовок для секции карты объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Объекты на карте",
+                "placeholder": "Объекты на карте",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_developer_map_description",
+                "label": "Описание карты объектов",
+                "name": "developer_map_description",
+                "aria-label": "",
+                "type": "textarea",
+                "instructions": "Описание для секции карты объектов",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Тут вы можете найти необходимый объект застройщика на карте или через строку поиска",
+                "placeholder": "Тут вы можете найти необходимый объект застройщика на карте или через строку поиска",
+                "new_lines": "",
+                "maxlength": "",
+                "rows": 2
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "developer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Дополнительные поля для застройщиков",
+        "show_in_rest": 0
+    },
+    {
         "key": "group_nedv_property",
         "title": "Поля объекта",
         "fields": [
@@ -17,7 +3124,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": 93000000,
                 "min": "",
                 "max": "",
                 "step": "",
@@ -39,7 +3146,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": "74.91",
                 "min": "",
                 "max": "",
                 "step": "",
@@ -61,7 +3168,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": 2,
                 "min": "",
                 "max": "",
                 "step": "",
@@ -83,7 +3190,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": 4,
                 "min": "",
                 "max": "",
                 "step": "",
@@ -133,7 +3240,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": "ул. Арбатская 1, г. Подольск",
                 "maxlength": "",
                 "placeholder": "",
                 "prepend": "",
@@ -173,7 +3280,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": 3,
                 "min": "",
                 "max": "",
                 "step": "",
@@ -195,7 +3302,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": "45.5",
                 "min": "",
                 "max": "",
                 "step": "",
@@ -217,7 +3324,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": "2.7",
                 "min": "",
                 "max": "",
                 "step": "0.1",
@@ -232,8 +3339,8 @@
                 "aria-label": "",
                 "type": "select",
                 "instructions": "",
-                "required": false,
-                "conditional_logic": false,
+                "required": 0,
+                "conditional_logic": 0,
                 "wrapper": {
                     "width": "",
                     "class": "",
@@ -247,8 +3354,8 @@
                     "pre-clean": "Предчистовая",
                     "unfinished": "Без отделки"
                 },
-                "default_value": false,
-                "return_format": "value",
+                "default_value": "clean",
+                "return_format": "label",
                 "multiple": 0,
                 "allow_null": 1,
                 "ui": 1,
@@ -269,7 +3376,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": 2024,
                 "min": 1900,
                 "max": 2030,
                 "step": "",
@@ -316,7 +3423,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": "Продаются апартаменты общей площадью 74,91 м² с двумя спальнями и кухней-гостиной. Компания VESNA представляет проект «Парк Фонте» в исключительной локации, сочетающей природу и современную городскую инфраструктуру.",
                 "new_lines": "br",
                 "maxlength": "",
                 "placeholder": "",
@@ -336,7 +3443,7 @@
                     "class": "",
                     "id": ""
                 },
-                "default_value": "",
+                "default_value": "ЖК «Парк Фонте» - современный жилой комплекс с развитой инфраструктурой, расположенный в экологически чистом районе.",
                 "new_lines": "br",
                 "maxlength": "",
                 "placeholder": "",
@@ -402,7 +3509,28 @@
                             "id": ""
                         },
                         "parent_repeater": "field_property_metro",
-                        "default_value": "",
+                        "default_value": "Маяковская",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_property_metro_name",
+                        "label": "Название станции",
+                        "name": "name",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "parent_repeater": "field_property_metro",
+                        "default_value": "Маяковская",
                         "maxlength": "",
                         "placeholder": "",
                         "prepend": "",
@@ -423,7 +3551,30 @@
                             "id": ""
                         },
                         "parent_repeater": "field_property_metro",
-                        "default_value": "",
+                        "default_value": 10,
+                        "min": "",
+                        "max": "",
+                        "step": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_property_metro_walk_time",
+                        "label": "Время пешком (мин)",
+                        "name": "walk_time",
+                        "aria-label": "",
+                        "type": "number",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "parent_repeater": "field_property_metro",
+                        "default_value": 10,
                         "min": "",
                         "max": "",
                         "step": "",
@@ -432,6 +3583,132 @@
                         "append": ""
                     }
                 ]
+            },
+            {
+                "key": "field_property_developer",
+                "label": "Застройщик",
+                "name": "property_developer",
+                "aria-label": "",
+                "type": "post_object",
+                "instructions": "Выберите застройщика для данного объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "post_type": [
+                    "developer"
+                ],
+                "taxonomy": "",
+                "allow_null": true,
+                "multiple": false,
+                "return_format": "object",
+                "ui": 1,
+                "bidirectional_target": []
+            },
+            {
+                "key": "field_property_is_special",
+                "label": "Специальное предложение",
+                "name": "property_is_special",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Отметить как специальное предложение",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_property_is_action",
+                "label": "Акция",
+                "name": "property_is_action",
+                "aria-label": "",
+                "type": "true_false",
+                "instructions": "Отметить как акцию",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "message": "",
+                "default_value": 0,
+                "ui": 1,
+                "ui_on_text": "",
+                "ui_off_text": ""
+            },
+            {
+                "key": "field_property_old_price",
+                "label": "Старая цена",
+                "name": "old_price",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "Старая цена для акций",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": 110000000,
+                "min": "",
+                "max": "",
+                "step": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_building",
+                "label": "Жилой комплекс",
+                "name": "building",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Название жилого комплекса",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "ЖК «Лайн»",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_property_delivery",
+                "label": "Срок сдачи",
+                "name": "delivery",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Срок сдачи объекта",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Сдача корпуса 4 кв. 2025",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
             }
         ],
         "location": [
@@ -451,6 +3728,337 @@
         "hide_on_screen": "",
         "active": true,
         "description": "",
+        "show_in_rest": 0
+    },
+    {
+        "key": "group_nedv_review",
+        "title": "Поля отзыва",
+        "fields": [
+            {
+                "key": "field_review_author",
+                "label": "Автор",
+                "name": "author_name",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_review_rating",
+                "label": "Оценка",
+                "name": "rating",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "min": 1,
+                "max": 5,
+                "step": 1,
+                "default_value": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_review_date",
+                "label": "Дата",
+                "name": "review_date",
+                "aria-label": "",
+                "type": "date_picker",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "display_format": "d.m.Y",
+                "return_format": "Y-m-d",
+                "first_day": 1
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "review"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
         "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_property_type",
+        "title": "Поля типа недвижимости",
+        "fields": [
+            {
+                "key": "field_property_type_template",
+                "label": "Шаблон отображения",
+                "name": "template",
+                "aria-label": "",
+                "type": "select",
+                "instructions": "Выберите шаблон для отображения объектов этого типа",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "choices": {
+                    "kvartiry": "Квартиры (kvartiry.html)",
+                    "apartamenty": "Апартаменты (apartamenty.html)",
+                    "penthausy": "Пентхаусы (penthausy.html)",
+                    "taunhausy": "Таунхаусы (taunhausy.html)",
+                    "osobnyaki": "Особняки (osobnyaki.html)",
+                    "doma": "Дома и коттеджи (doma.html)",
+                    "zagorod-taunhausy": "Загородные таунхаусы (zagorod-taunhausy.html)",
+                    "poselki": "Коттеджные поселки (poselki.html)",
+                    "usadby": "Усадьбы (usadby.html)",
+                    "zhk": "Жилые комплексы (zhk.html)"
+                },
+                "default_value": false,
+                "return_format": "value",
+                "multiple": 0,
+                "allow_null": 1,
+                "ui": 1,
+                "ajax": 0,
+                "placeholder": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "taxonomy",
+                    "operator": "==",
+                    "value": "property_type"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_expert",
+        "title": "Поля эксперта",
+        "fields": [
+            {
+                "key": "field_expert_position",
+                "label": "Должность",
+                "name": "position",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "maxlength": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_expert_experience",
+                "label": "Опыт (лет)",
+                "name": "experience_years",
+                "aria-label": "",
+                "type": "number",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "min": "",
+                "max": "",
+                "step": "",
+                "placeholder": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_expert_contacts",
+                "label": "Контакты",
+                "name": "contacts",
+                "aria-label": "",
+                "type": "group",
+                "instructions": "",
+                "required": false,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_expert_phone",
+                        "label": "Телефон",
+                        "name": "phone",
+                        "aria-label": "",
+                        "type": "text",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "parent_repeater": "field_expert_contacts",
+                        "default_value": "",
+                        "maxlength": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    },
+                    {
+                        "key": "field_expert_email",
+                        "label": "Email",
+                        "name": "email",
+                        "aria-label": "",
+                        "type": "email",
+                        "instructions": "",
+                        "required": false,
+                        "conditional_logic": false,
+                        "wrapper": {
+                            "width": "",
+                            "class": "",
+                            "id": ""
+                        },
+                        "parent_repeater": "field_expert_contacts",
+                        "default_value": "",
+                        "placeholder": "",
+                        "prepend": "",
+                        "append": ""
+                    }
+                ]
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "post_type",
+                    "operator": "==",
+                    "value": "expert"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": false
+    },
+    {
+        "key": "group_nedv_site_links",
+        "title": "Ссылки сайта",
+        "fields": [
+            {
+                "key": "field_map_search_url",
+                "label": "Ссылка «Поиск по карте»",
+                "name": "map_search_url",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Укажите ссылку на страницу поиска по карте",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "https:\/\/example.com\/poisk-kvartiry",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            },
+            {
+                "key": "field_route_url",
+                "label": "Ссылка «Построить маршрут»",
+                "name": "route_url",
+                "aria-label": "",
+                "type": "text",
+                "instructions": "Укажите ссылку для построения маршрута (Яндекс\/Google карты)",
+                "required": 0,
+                "conditional_logic": false,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "",
+                "placeholder": "https:\/\/yandex.ru\/maps\/?rtext=...",
+                "maxlength": "",
+                "prepend": "",
+                "append": ""
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "options_page",
+                    "operator": "==",
+                    "value": "acf-options-footer"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "",
+        "show_in_rest": 0
     }
 ]

@@ -15,10 +15,16 @@ window.NedvFilterUIKvartiry = window.NedvFilterUIKvartiry || {};
     };
     
     function initEventHandlers() {
-        // Обработчик отправки формы фильтрации квартир
-        $('.filters.kvartiry-filters').on('submit', function(e) {
+        // Обработчик отправки формы фильтрации квартир - предотвращаем перезагрузку
+        $('.filters.kvartiry-filters').off('submit').on('submit', function(e) {
             e.preventDefault();
-            window.NedvFilterKvartiry.filterProperties();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            console.log('[filter-ui-kvartiry] Попытка отправки формы предотвращена');
+            if (window.NedvFilterKvartiry && window.NedvFilterKvartiry.filterProperties) {
+                window.NedvFilterKvartiry.filterProperties();
+            }
+            return false;
         });
         
         // Обработчик изменения полей фильтрации квартир (только для селектов фильтров)
@@ -49,16 +55,25 @@ window.NedvFilterUIKvartiry = window.NedvFilterUIKvartiry || {};
             window.NedvFilterKvartiry.filterProperties();
         });
         
-        // Обработчик кнопки "Показать" для квартир
-        $('.filters.kvartiry-filters .filtr-btn-view').on('click', function(e) {
+        // Обработчик кнопки "Показать" для квартир - предотвращаем перезагрузку страницы
+        $('.filters.kvartiry-filters .filtr-btn-view').off('click').on('click', function(e) {
             e.preventDefault();
-            window.NedvFilterKvartiry.filterProperties();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            console.log('[filter-ui-kvartiry] Кнопка нажата, предотвращаем перезагрузку');
+            if (window.NedvFilterKvartiry && window.NedvFilterKvartiry.filterProperties) {
+                window.NedvFilterKvartiry.filterProperties();
+            }
+            return false;
         });
         
-        // Обработчик сброса фильтров квартир
+        // Обработчик сброса фильтров квартир - перезагрузка страницы без GET параметров
         $('.filters.kvartiry-filters .filtr-btn-reset').on('click', function(e) {
             e.preventDefault();
-            resetFilters();
+            // Получаем базовый URL без параметров
+            const baseUrl = window.location.protocol + '//' + window.location.host + window.location.pathname;
+            // Перезагружаем страницу без GET параметров
+            window.location.href = baseUrl;
         });
     }
     

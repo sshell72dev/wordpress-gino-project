@@ -50,15 +50,16 @@ $current_term = get_queried_object();
 <div class="container">
     <div class="content">
         <h1><?php echo $current_term ? $current_term->name : 'Квартиры'; ?></h1>
-        
-        <?php if ($current_term && $current_term->description) : ?>
+
+        <?php if ($current_term && $current_term->description): ?>
             <p><?php echo $current_term->description; ?></p>
         <?php endif; ?>
-        
+
         <!-- Форма фильтров -->
-        <form class="filters property-filters" action="" method="">
+        <form class="filters kvartiry-filters property-filters" action="" method="">
             <!-- Скрытые поля для передачи URL параметров в JavaScript -->
-            <input type="hidden" id="default_property_type" value="<?php echo esc_attr($url_params['property_type']); ?>">
+            <input type="hidden" id="default_property_type"
+                value="<?php echo esc_attr($url_params['property_type']); ?>">
             <input type="hidden" id="default_rooms" value="<?php echo esc_attr($url_params['rooms']); ?>">
             <input type="hidden" id="default_area_from" value="<?php echo esc_attr($url_params['area_from']); ?>">
             <input type="hidden" id="default_area_to" value="<?php echo esc_attr($url_params['area_to']); ?>">
@@ -66,9 +67,9 @@ $current_term = get_queried_object();
             <input type="hidden" id="default_price_to" value="<?php echo esc_attr($url_params['price_to']); ?>">
             <input type="hidden" id="default_finishing" value="<?php echo esc_attr($url_params['finishing']); ?>">
             <input type="hidden" id="default_search" value="<?php echo esc_attr($url_params['search']); ?>">
-            
+
             <div class="filter-blk filter1">
-                <?php 
+                <?php
                 if (function_exists('nedv_kvartiry_generate_custom_select')) {
                     echo nedv_kvartiry_generate_custom_select('property_type', 'property_type', $filter_data['property_types'], $url_params['property_type'], 'Выберите...');
                 } else {
@@ -76,9 +77,9 @@ $current_term = get_queried_object();
                 }
                 ?>
             </div>
-            
+
             <div class="filter-blk filter2">
-                <?php 
+                <?php
                 if (function_exists('nedv_kvartiry_generate_custom_select')) {
                     echo nedv_kvartiry_generate_custom_select('rooms', 'rooms', $filter_data['rooms_options'], $url_params['rooms'], 'Выберите...');
                 } else {
@@ -86,18 +87,22 @@ $current_term = get_queried_object();
                 }
                 ?>
             </div>
-            
+
             <div class="filter-blk filter3 filter-form">
                 <span>Площадь, м²</span>
-                <span>от</span> 
-                <input type="text" name="area_from" placeholder="<?php echo isset($filter_data['area_range']['min']) ? $filter_data['area_range']['min'] : '0'; ?>" value="<?php echo esc_attr($url_params['area_from']); ?>">
+                <span>от</span>
+                <input type="text" name="area_from"
+                    placeholder="<?php echo isset($filter_data['area_range']['min']) ? $filter_data['area_range']['min'] : '0'; ?>"
+                    value="<?php echo esc_attr($url_params['area_from']); ?>">
                 <span>до</span>
-                <input type="text" name="area_to" placeholder="<?php echo isset($filter_data['area_range']['max']) ? $filter_data['area_range']['max'] : '0'; ?>" value="<?php echo esc_attr($url_params['area_to']); ?>">
+                <input type="text" name="area_to"
+                    placeholder="<?php echo isset($filter_data['area_range']['max']) ? $filter_data['area_range']['max'] : '0'; ?>"
+                    value="<?php echo esc_attr($url_params['area_to']); ?>">
                 <span>м²</span>
             </div>
-            
+
             <div class="filter-blk filter4">
-                <?php 
+                <?php
                 if (function_exists('nedv_kvartiry_generate_custom_select')) {
                     echo nedv_kvartiry_generate_custom_select('finishing', 'finishing', $filter_data['finishing_options'], $url_params['finishing'], 'Выберите...');
                 } else {
@@ -105,33 +110,38 @@ $current_term = get_queried_object();
                 }
                 ?>
             </div>
-            
+
             <div class="filter-blk filter5 filter-form">
                 <span>Цена</span>
-                <span>от</span> 
-                <input type="text" name="price_from" placeholder="<?php echo isset($filter_data['price_range']['min']) ? number_format($filter_data['price_range']['min'], 0, '', ' ') : '0'; ?>" value="<?php echo esc_attr($url_params['price_from'] ? number_format($url_params['price_from'], 0, '', ' ') : ''); ?>">
+                <span>от</span>
+                <input type="text" name="price_from"
+                    placeholder="<?php echo isset($filter_data['price_range']['min']) ? number_format($filter_data['price_range']['min'], 0, '', ' ') : '0'; ?>"
+                    value="<?php echo esc_attr($url_params['price_from'] ? number_format($url_params['price_from'], 0, '', ' ') : ''); ?>">
                 <span>до</span>
-                <input type="text" name="price_to" placeholder="<?php echo isset($filter_data['price_range']['max']) ? number_format($filter_data['price_range']['max'], 0, '', ' ') : '0'; ?>" value="<?php echo esc_attr($url_params['price_to'] ? number_format($url_params['price_to'], 0, '', ' ') : ''); ?>">
+                <input type="text" name="price_to"
+                    placeholder="<?php echo isset($filter_data['price_range']['max']) ? number_format($filter_data['price_range']['max'], 0, '', ' ') : '0'; ?>"
+                    value="<?php echo esc_attr($url_params['price_to'] ? number_format($url_params['price_to'], 0, '', ' ') : ''); ?>">
                 <span>₽</span>
             </div>
-            
+
             <div class="filter-blk filter6">
                 <div class="search">
-                    <input type="text" name="search" placeholder="Адрес, ЖК или ID" value="<?php echo esc_attr($url_params['search']); ?>">
+                    <input type="text" name="search" placeholder="Адрес, ЖК или ID"
+                        value="<?php echo esc_attr($url_params['search']); ?>">
                     <button type="submit" class="btn"></button>
                 </div>
             </div>
-            
-            <div class="filter-more">
+
+            <div class="filter-more 1">
                 <span class="filtr-more-btn">Еще фильтры</span>
-                <a href="#" class="filtr-view">Смотреть на карте</a>
+                <a href="<?php echo home_url('/poisk-kvartir/'); ?>" class="filtr-view">Смотреть на карте</a>
                 <button type="reset" class="btn filtr-btn-reset">Сбросить фильтры</button>
-                
+
                 <!-- Кнопка с количеством найденных объектов -->
-                <button class="btn btn-blue filtr-btn-view">Показать 0 предложений</button>
+                <button type="button" class="btn btn-blue filtr-btn-view">Показать 0 предложений</button>
             </div>
         </form>
-        
+
         <!-- Фильтры и сортировка -->
         <div class="filters flex apartment-filters">
             <div class="filter-item">
@@ -155,13 +165,13 @@ $current_term = get_queried_object();
                 </select>
             </div>
         </div>
-        
+
         <!-- Результаты поиска -->
         <div class="offers-row offers-table apartment-row">
             <!-- Результаты будут загружены через AJAX -->
             <p>Загрузка результатов...</p>
         </div>
-        
+
         <!-- Кнопка "Показать еще" -->
         <div class="all load-more" style="display: none;">
             <button class="btn btn-outline-blue load-more-btn">Показать еще</button>

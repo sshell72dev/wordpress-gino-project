@@ -1,0 +1,63 @@
+[
+    {
+        "key": "group_nedv_blog",
+        "title": "Настройки страницы блога",
+        "fields": [
+            {
+                "key": "field_blog_title",
+                "label": "Заголовок страницы",
+                "name": "blog_title",
+                "type": "text",
+                "instructions": "Заголовок страницы блога",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Блог",
+                "placeholder": "Блог",
+                "prepend": "",
+                "append": "",
+                "maxlength": ""
+            },
+            {
+                "key": "field_blog_subtitle",
+                "label": "Подзаголовок страницы",
+                "name": "blog_subtitle",
+                "type": "textarea",
+                "instructions": "Подзаголовок страницы блога",
+                "required": 0,
+                "conditional_logic": 0,
+                "wrapper": {
+                    "width": "",
+                    "class": "",
+                    "id": ""
+                },
+                "default_value": "Полезные статьи о недвижимости и новости компании",
+                "placeholder": "Полезные статьи о недвижимости и новости компании",
+                "maxlength": "",
+                "rows": 2,
+                "new_lines": "br"
+            }
+        ],
+        "location": [
+            [
+                {
+                    "param": "page_template",
+                    "operator": "==",
+                    "value": "page-blog.php"
+                }
+            ]
+        ],
+        "menu_order": 0,
+        "position": "normal",
+        "style": "default",
+        "label_placement": "top",
+        "instruction_placement": "label",
+        "hide_on_screen": "",
+        "active": true,
+        "description": "Настройки для страницы блога"
+    }
+]

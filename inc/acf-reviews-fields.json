@@ -1,0 +1,308 @@
+[
+    {
+        "key": "group_nedv_reviews",
+        "title": "Настройки отзывов",
+        "fields": [
+            {
+                "key": "field_reviews_page_title",
+                "label": "Заголовок страницы отзывов",
+                "name": "page_title",
+                "type": "text",
+                "default_value": "Отзывы клиентов"
+            },
+            {
+                "key": "field_reviews_video_tab_title",
+                "label": "Заголовок вкладки видео отзывов",
+                "name": "video_tab_title",
+                "type": "text",
+                "default_value": "Видео отзывы",
+                "wrapper": {
+                    "width": "50"
+                }
+            },
+            {
+                "key": "field_reviews_yandex_tab_title",
+                "label": "Заголовок вкладки Яндекс отзывов",
+                "name": "yandex_tab_title",
+                "type": "text",
+                "default_value": "Отзывы Яндекс",
+                "wrapper": {
+                    "width": "50"
+                }
+            },
+            {
+                "key": "field_reviews_section_title",
+                "label": "Заголовок секции отзывов",
+                "name": "section_title",
+                "type": "text",
+                "default_value": "Отзывы клиентов"
+            },
+            {
+                "key": "field_reviews_video_reviews",
+                "label": "Видео отзывы",
+                "name": "video_reviews",
+                "type": "repeater",
+                "layout": "table",
+                "button_label": "Добавить видео отзыв",
+                "min": 0,
+                "max": 0,
+                "sub_fields": [
+                    {
+                        "key": "field_review_video_thumbnail",
+                        "label": "Превью видео",
+                        "name": "thumbnail",
+                        "type": "image",
+                        "return_format": "array",
+                        "preview_size": "medium",
+                        "library": "all"
+                    },
+                     {
+                         "key": "field_review_video_url",
+                         "label": "URL видео (YouTube)",
+                         "name": "video_url",
+                         "type": "text",
+                         "default_value": "https://www.youtube.com/watch?v=0mh5d2a8wp0",
+                         "placeholder": "https://www.youtube.com/watch?v=...",
+                         "instructions": "Вставьте ссылку на YouTube видео"
+                     },
+                     {
+                         "key": "field_review_video_client_name",
+                         "label": "Имя клиента",
+                         "name": "client_name",
+                         "type": "text",
+                         "default_value": "Ирина Петрова",
+                         "placeholder": "Ирина Петрова"
+                     },
+                     {
+                         "key": "field_review_video_property",
+                         "label": "Объект недвижимости",
+                         "name": "property",
+                         "type": "text",
+                         "default_value": "Пентхаус Веспер Тверская",
+                         "placeholder": "Пентхаус Веспер Тверская"
+                     }
+                ]
+            },
+            {
+                "key": "field_reviews_yandex_settings",
+                "label": "Настройки Яндекс отзывов",
+                "name": "yandex_settings",
+                "type": "group",
+                "layout": "block",
+                "sub_fields": [
+                    {
+                        "key": "field_yandex_company_name",
+                        "label": "Название компании",
+                        "name": "company_name",
+                        "type": "text",
+                        "default_value": "Элитная недвижимость в Москве и МО"
+                    },
+                    {
+                        "key": "field_yandex_overall_rating",
+                        "label": "Общий рейтинг",
+                        "name": "overall_rating",
+                        "type": "number",
+                        "default_value": 5,
+                        "min": 1,
+                        "max": 5,
+                        "step": 0.1
+                    },
+                    {
+                        "key": "field_yandex_platforms",
+                        "label": "Платформы отзывов",
+                        "name": "platforms",
+                        "type": "repeater",
+                        "layout": "table",
+                        "button_label": "Добавить платформу",
+                        "min": 0,
+                        "max": 0,
+                        "sub_fields": [
+                            {
+                                "key": "field_yandex_platform_icon",
+                                "label": "Иконка платформы",
+                                "name": "icon",
+                                "type": "image",
+                                "return_format": "array",
+                                "preview_size": "thumbnail",
+                                "library": "all"
+                            },
+                             {
+                                 "key": "field_yandex_platform_name",
+                                 "label": "Название платформы",
+                                 "name": "name",
+                                 "type": "text",
+                                 "default_value": "Карты",
+                                 "placeholder": "Карты"
+                             },
+                             {
+                                 "key": "field_yandex_platform_rating",
+                                 "label": "Рейтинг",
+                                 "name": "rating",
+                                 "type": "number",
+                                 "default_value": 4.9,
+                                 "min": 1,
+                                 "max": 5,
+                                 "step": 0.1,
+                                 "placeholder": "4.9"
+                             },
+                     {
+                         "key": "field_yandex_platform_reviews_count",
+                         "label": "Количество отзывов",
+                         "name": "reviews_count",
+                         "type": "number",
+                         "default_value": 26,
+                         "placeholder": "26"
+                     }
+                 ]
+             },
+             {
+                 "key": "field_yandex_detailed_reviews",
+                 "label": "Детальные отзывы пользователей",
+                 "name": "detailed_reviews",
+                 "type": "repeater",
+                 "layout": "block",
+                 "button_label": "Добавить отзыв пользователя",
+                 "min": 0,
+                 "max": 0,
+                 "sub_fields": [
+                     {
+                         "key": "field_yandex_review_user_avatar",
+                         "label": "Аватар пользователя",
+                         "name": "user_avatar",
+                         "type": "image",
+                         "return_format": "array",
+                         "preview_size": "thumbnail",
+                         "library": "all"
+                     },
+                     {
+                         "key": "field_yandex_review_user_name",
+                         "label": "Имя пользователя",
+                         "name": "user_name",
+                         "type": "text",
+                         "default_value": "Ирина Петрова",
+                         "placeholder": "Ирина Петрова"
+                     },
+                     {
+                         "key": "field_yandex_review_user_level",
+                         "label": "Уровень эксперта",
+                         "name": "user_level",
+                         "type": "text",
+                         "default_value": "Знаток 24 уровня",
+                         "placeholder": "Знаток 24 уровня"
+                     },
+                     {
+                         "key": "field_yandex_review_rating",
+                         "label": "Рейтинг отзыва",
+                         "name": "rating",
+                         "type": "number",
+                         "default_value": 5,
+                         "min": 1,
+                         "max": 5,
+                         "step": 1
+                     },
+                     {
+                         "key": "field_yandex_review_date",
+                         "label": "Дата отзыва",
+                         "name": "review_date",
+                         "type": "text",
+                         "default_value": "4 января 2023",
+                         "placeholder": "4 января 2023"
+                     },
+                     {
+                         "key": "field_yandex_review_text",
+                         "label": "Текст отзыва",
+                         "name": "review_text",
+                         "type": "textarea",
+                         "default_value": "Пентхаус Веспер Тверская — это действительно впечатляющее место, где можно насладиться жизнью в самом сердце города, ощущая одновременно комфорт, роскошь и уединение.",
+                         "placeholder": "Текст отзыва",
+                         "rows": 3
+                     }
+                 ]
+             },
+             {
+                 "key": "field_yandex_slider_settings",
+                 "label": "Настройки слайдера",
+                 "name": "slider_settings",
+                 "type": "group",
+                 "layout": "block",
+                 "sub_fields": [
+                     {
+                         "key": "field_yandex_slider_title",
+                         "label": "Заголовок слайдера",
+                         "name": "slider_title",
+                         "type": "text",
+                         "default_value": "Элитная недвижимость в Москве и МО",
+                         "placeholder": "Элитная недвижимость в Москве и МО"
+                     },
+                     {
+                         "key": "field_yandex_slider_reviews_count",
+                         "label": "Количество отзывов в слайдере",
+                         "name": "slider_reviews_count",
+                         "type": "number",
+                         "default_value": 22,
+                         "placeholder": "22"
+                     }
+                 ]
+             }
+         ]
+     },
+     {
+         "key": "field_reviews_buttons",
+         "label": "Настройки кнопок",
+         "name": "buttons",
+         "type": "group",
+         "layout": "block",
+         "sub_fields": [
+             {
+                 "key": "field_button_expert_text",
+                 "label": "Текст кнопки связи с экспертом",
+                 "name": "expert_text",
+                 "type": "text",
+                 "default_value": "Связаться с экспертом"
+             },
+             {
+                 "key": "field_button_all_reviews_text",
+                 "label": "Текст кнопки всех отзывов",
+                 "name": "all_reviews_text",
+                 "type": "text",
+                 "default_value": "Все отзывы"
+             },
+             {
+                 "key": "field_button_all_reviews_url",
+                 "label": "Ссылка на страницу всех отзывов",
+                 "name": "all_reviews_url",
+                 "type": "text",
+                 "default_value": "/otzyvy.html",
+                 "placeholder": "/otzyvy.html"
+             },
+             {
+                 "key": "field_button_yandex_all_url",
+                 "label": "Ссылка на все отзывы Яндекс",
+                 "name": "yandex_all_url",
+                 "type": "text",
+                 "default_value": "#",
+                 "placeholder": "#"
+             }
+         ]
+     }
+ ],
+ "location": [
+     [
+         {
+             "param": "options_page",
+             "operator": "==",
+             "value": "reviews_options"
+         }
+     ]
+ ],
+ "menu_order": 0,
+ "position": "normal",
+ "style": "default",
+ "label_placement": "top",
+ "instruction_placement": "label",
+ "hide_on_screen": "",
+ "active": true,
+ "description": "Настройки блока отзывов для всех страниц сайта",
+ "show_in_rest": false
+ }
+]

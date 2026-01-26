@@ -1,0 +1,257 @@
+/**
+ * Стили для фильтров объектов застройщика
+ */
+
+.developer-filters {
+    margin-bottom: 30px;
+}
+
+/* Скрываем оригинальный select и показываем кастомный */
+.developer-filters .custom-select-wrapper {
+    position: relative;
+}
+
+/* Скрываем оригинальный select - используем стиль из основного style.css */
+.developer-filters .custom-select-wrapper select {
+    display: none;
+}
+
+/* Если селект не в обертке, скрываем его тоже */
+.developer-filters .developer-select > select:not(.custom-select-wrapper select) {
+    display: none;
+}
+
+.developer-filters .custom-select {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.developer-filters .custom-select__trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    background: #fff;
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+.developer-filters .custom-select__trigger::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid #666;
+    transition: transform 0.3s ease;
+}
+
+.developer-filters .custom-select.open .custom-select__trigger::after {
+    transform: rotate(180deg);
+}
+
+.developer-filters .custom-select.open .custom-select__trigger {
+    border-color: #0066cc;
+}
+
+.developer-filters .custom-options {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    display: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.developer-filters .custom-select.open .custom-options {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.developer-filters .custom-option {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s ease;
+}
+
+.developer-filters .custom-option:hover {
+    background-color: #f5f5f5;
+}
+
+.developer-filters .custom-option.selected {
+    background-color: #e3f2fd;
+    color: #0066cc;
+    font-weight: 500;
+}
+
+.developer-filters .filter-blk {
+    margin-bottom: 20px;
+}
+
+.developer-filters .filter-title {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+.developer-filters .developer-select select,
+.developer-filters .developer-select {
+    width: 100%;
+}
+
+.developer-filters .filter-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.developer-filters .filter-btn-group.developer-group {
+    gap: 8px;
+}
+
+.developer-filters .filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+.developer-filters .filter-btn:hover,
+.developer-filters .filter-btn.active {
+    background: #0066cc;
+    color: #fff;
+    border-color: #0066cc;
+}
+
+.developer-filters .filter-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.developer-filters .filter-form input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.developer-filters .filter-form span {
+    font-size: 14px;
+    color: #666;
+}
+
+.developer-filters .developer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.developer-filters .filter-more {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.developer-filters .filtr-btn-reset {
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    color: #333;
+}
+
+.developer-filters .filtr-btn-view {
+    pointer-events: none;
+}
+
+.developer-filters .filtr-btn-view:disabled {
+    opacity: 0.7;
+}
+
+.developer-object-block {
+    margin-top: 30px;
+}
+
+.developer-object-block .offers-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.developer-object-block .offers-row.offers-list {
+    grid-template-columns: 1fr;
+}
+
+.developer-object-block .no-properties {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.developer-object-block .loading-indicator {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.developer-object-block .error-message {
+    text-align: center;
+    padding: 40px;
+    color: #d32f2f;
+}
+
+.load-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.load-more-btn {
+    min-width: 200px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .developer-filters .developer-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .developer-filters .filter-more {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .developer-filters .filter-more .btn {
+        flex: 1;
+    }
+
+    .developer-object-block .offers-row {
+        grid-template-columns: 1fr;
+    }
+}
+

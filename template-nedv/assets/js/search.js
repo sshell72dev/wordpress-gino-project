@@ -993,12 +993,12 @@ function updateObjectsList(objects) {
                 <div class="offer-price flex">
                     <div class="price-block">
                         <span class="old-price">${oldPrice.toLocaleString('ru-RU')} ₽</span>
-                        <span class="current-price">${obj.price} <span class="analysis ${analysisClass}"></span></span>
-                        <span class="price-meter ${priceChange}"></span>
+                        <span class="current-price">${obj.price} <span class="analysis"></span></span>
                     </div>
                     <div class="offer-btn">
                         <a href="tel:+76776008808" class="btn btn-outline-green">+7 (677) 600-88-08</a>
-                        <a href="${obj.url}" class="btn btn-blue">Подробнее</a>
+                        <button class="btn btn-green btn-modal" data-modal="#modal1" data-title="Назначить просмотр">Назначить просмотр</button>
+                        <a href="${obj.url}" class="btn btn-outline-blue">Подробнее</a>
                     </div>
                 </div>
                 <div class="offer-descrition">
